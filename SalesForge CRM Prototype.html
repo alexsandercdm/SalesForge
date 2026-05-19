@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SalesForge CRM — Protótipo</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="app/tokens.css">
+<link rel="stylesheet" href="app/styles.css">
+<link rel="stylesheet" href="app/styles-extra.css">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script data-source="app/mock.js">
+/* Mock data layer for SalesForge CRM prototype */
+
+window.MOCK = (() => {
+  const tenant = {
+    name: 'Demo Workspace',
+    slug: 'demo',
+    plan: 'Growth',
+    seats: 28,
+    seatsUsed: 19,
+    primary: '#5e4cc4',
+    initials: 'DW',
+    whitelabel: true,
+    domain: 'crm.demo.example',
+  };
+
+  const me = {
+    name: 'Marina Salgado',
+    role: 'CLOSER',
+    email: 'marina@demo.example',
+    initials: 'MS',
+    color: 'linear-gradient(135deg, oklch(0.55 0.18 22), oklch(0.6 0.15 45))',
+  };
+
+  const users = [
+    { id: 1, name: 'Marina Salgado',  role: 'CLOSER',     squad: 'Enterprise SP',  email: 'marina@demo.example',  status: 'online', last: 'agora',           color: 'oklch(0.6 0.18 25)' },
+    { id: 2, name: 'Tiago Vasques',   role: 'CLOSER',     squad: 'Enterprise SP',  email: 'tiago@demo.example',   status: 'online', last: 'agora',           color: 'oklch(0.55 0.13 245)' },
+    { id: 3, name: 'Beatriz Yoshino', role: 'SDR',        squad: 'Inbound BR',     email: 'bia@demo.example',     status: 'online', last: 'há 2 min',        color: 'oklch(0.6 0.13 325)' },
+    { id: 4, name: 'Caio Marquesi',   role: 'SDR',        squad: 'Inbound BR',     email: 'caio@demo.example',    status: 'away',   last: 'há 18 min',       color: 'oklch(0.62 0.13 82)' },
+    { id: 5, name: 'Paula Rezende',   role: 'GESTOR',     squad: 'Liderança',      email: 'paula@demo.example',   status: 'online', last: 'agora',           color: 'oklch(0.55 0.16 200)' },
+    { id: 6, name: 'Rodrigo Lemos',   role: 'EMPRESARIO', squad: 'Diretoria',      email: 'rodrigo@demo.example', status: 'offline',last: 'há 4 horas',      color: 'oklch(0.5 0.05 60)' },
+    { id: 7, name: 'Lia Kohatsu',     role: 'CLOSER',     squad: 'Enterprise RJ',  email: 'lia@demo.example',     status: 'online', last: 'agora',           color: 'oklch(0.55 0.13 162)' },
+    { id: 8, name: 'Pedro Bastos',    role: 'ADMIN',      squad: '—',              email: 'pedro@demo.example',   status: 'online', last: 'agora',           color: 'oklch(0.3 0.012 55)' },
+    { id: 9, name: 'Ana Carolina Sá', role: 'SDR',        squad: 'Outbound LATAM', email: 'ana@demo.example',     status: 'offline',last: 'há 1 dia',        color: 'oklch(0.55 0.18 22)' },
+  ];
+
+  const squads = [
+    { name: 'Enterprise SP', leader: 'Paula Rezende', members: 4, focus: 'Tickets > R$ 80k em São Paulo' },
+    { name: 'Enterprise RJ', leader: 'Paula Rezende', members: 3, focus: 'Tickets > R$ 80k no Rio' },
+    { name: 'Inbound BR',    leader: 'Tiago Vasques', members: 5, focus: 'MQLs do site e webinars' },
+    { name: 'Outbound LATAM',leader: 'Tiago Vasques', members: 3, focus: 'Cold outbound em LATAM' },
+  ];
+
+  const tags = [
+    { id: 't1', name: 'Quente',     color: 'oklch(0.55 0.18 22)' },
+    { id: 't2', name: 'Indicação',  color: 'oklch(0.62 0.13 82)' },
+    { id: 't3', name: 'ICP',        color: 'oklch(0.55 0.13 245)' },
+    { id: 't4', name: 'Trial',      color: 'oklch(0.58 0.11 162)' },
+    { id: 't5', name: 'Renovação',  color: 'oklch(0.52 0.13 325)' },
+    { id: 't6', name: 'Champion',   color: 'oklch(0.4 0.05 280)' },
+  ];
+
+  const contacts = [
+    { id: 'c1', name: 'Henrique Falcão',     email: 'h.falcao@atlas.example', phone: '+55 11 98444-2210', company: 'Atlas Logistics', tags: ['t1','t3'],  cf: { setor: 'Logística', tamanho: '500-1000' }, dup: false, last: 'há 2 dias' },
+    { id: 'c2', name: 'Camila Sant’Anna',    email: 'csantanna@orbit.example',       phone: '+55 21 99221-0033', company: 'Orbit Payments',  tags: ['t1','t6'],  cf: { setor: 'Fintech',   tamanho: '100-500' },  dup: false, last: 'hoje' },
+    { id: 'c3', name: 'Thiago Albuquerque',  email: 'thiago@papelaria.tec',      phone: '+55 11 95001-7788', company: 'Papelaria Tecnológica', tags: ['t2'],   cf: { setor: 'Varejo',    tamanho: '50-100' },   dup: true,  last: 'há 5 dias' },
+    { id: 'c4', name: 'Sofia Vidigal',       email: 'sofia@cardume.com.br',      phone: '+55 11 92044-1209', company: 'Cardume Mídia',     tags: ['t3','t4'],  cf: { setor: 'Mídia',     tamanho: '50-100' },   dup: false, last: 'há 6 horas' },
+    { id: 'c5', name: 'Bernardo Ulhôa',      email: 'b.ulhoa@parquetech.com',    phone: '+55 31 98012-4453', company: 'Parquetech',         tags: ['t5','t6'],  cf: { setor: 'Indústria', tamanho: '1000+' },    dup: false, last: 'ontem' },
+    { id: 'c6', name: 'Luiza Bressan',       email: 'lbressan@arara.app',        phone: '+55 51 99883-2117', company: 'Arara App',          tags: ['t4'],       cf: { setor: 'SaaS',      tamanho: '10-50' },    dup: false, last: 'há 3 dias' },
+    { id: 'c7', name: 'Daniel Yamaguchi',    email: 'daniel@tatuapehealth.com',  phone: '+55 11 97712-9090', company: 'Tatuapé Health',     tags: ['t1','t3'],  cf: { setor: 'Saúde',     tamanho: '100-500' },  dup: false, last: 'há 2 horas' },
+    { id: 'c8', name: 'Renata Bittencourt',  email: 'renata@bonsai.studio',      phone: '+55 11 91212-0987', company: 'Bonsai Studio',      tags: ['t2','t3'],  cf: { setor: 'Agência',   tamanho: '10-50' },    dup: false, last: 'há 1 semana' },
+    { id: 'c9', name: 'Gustavo Penteado',    email: 'gp@vector.example',          phone: '+55 11 99441-2261', company: 'Vector Industrial',   tags: ['t1'],       cf: { setor: 'Indústria', tamanho: '500-1000' }, dup: false, last: 'agora' },
+    { id: 'c10',name: 'Helena Marquetto',    email: 'hmarquetto@kinetic.example',     phone: '+55 21 99877-1144', company: 'Kinetic Labs',         tags: ['t3'],       cf: { setor: 'SaaS',      tamanho: '50-100' },   dup: true,  last: 'há 4 dias' },
+  ];
+
+  const pipelines = [
+    {
+      id: 'p1', name: 'Pipeline Enterprise', framework: 'DEF', deals: 14, value: 1840000, default: true,
+      stages: [
+        { id: 's1', name: 'Qualificação',    type: 'aberto',  prob: 10, color: 'oklch(0.55 0.13 245)' },
+        { id: 's2', name: 'Diagnóstico DEF', type: 'aberto',  prob: 25, color: 'oklch(0.55 0.13 245)' },
+        { id: 's3', name: 'Proposta',        type: 'aberto',  prob: 50, color: 'oklch(0.55 0.13 245)' },
+        { id: 's4', name: 'Negociação',      type: 'aberto',  prob: 75, color: 'oklch(0.55 0.13 245)' },
+        { id: 's5', name: 'Ganho',           type: 'ganho',   prob: 100, color: 'oklch(0.62 0.16 155)' },
+        { id: 's6', name: 'Perdido',         type: 'perdido', prob: 0,   color: 'oklch(0.55 0.21 28)' },
+      ],
+    },
+    { id: 'p2', name: 'Pipeline Inbound',  framework: 'BANT', deals: 22, value: 660000, stages: [] },
+    { id: 'p3', name: 'Renovações',        framework: 'GPCT', deals: 9,  value: 1240000, stages: [] },
+  ];
+
+  const stages = pipelines[0].stages;
+
+  // Deals: per stage
+  const deals = [
+    { id: 'd1', name: 'Plataforma Atlas', contact: 'c1', stage: 's2', value: 184000, score: 78, health: 'HEALTHY', tags: ['t1','t3'], owner: 1, age: 4 },
+    { id: 'd2', name: 'CRM White-label Orbit', contact: 'c2', stage: 's3', value: 312000, score: 84, health: 'HEALTHY', tags: ['t1','t6'], owner: 1, age: 7 },
+    { id: 'd3', name: 'Squad Outbound Papelaria', contact: 'c3', stage: 's1', value: 22000, score: 41, health: 'STALLED', tags: ['t2'], owner: 3, age: 22 },
+    { id: 'd4', name: 'Cardume — Mídia + CRM', contact: 'c4', stage: 's2', value: 92000, score: 66, health: 'HEALTHY', tags: ['t3','t4'], owner: 7, age: 9 },
+    { id: 'd5', name: 'Parquetech — renovação 2026', contact: 'c5', stage: 's4', value: 480000, score: 91, health: 'UPSELL', tags: ['t5','t6'], owner: 1, age: 12 },
+    { id: 'd6', name: 'Arara App — pacote Trial', contact: 'c6', stage: 's1', value: 14000, score: 38, health: 'RESCUE', tags: ['t4'], owner: 4, age: 30 },
+    { id: 'd7', name: 'Tatuapé Health — onboard', contact: 'c7', stage: 's3', value: 220000, score: 73, health: 'HEALTHY', tags: ['t1','t3'], owner: 2, age: 5 },
+    { id: 'd8', name: 'Bonsai — projeto piloto', contact: 'c8', stage: 's2', value: 38000, score: 52, health: 'STALLED', tags: ['t2','t3'], owner: 3, age: 19 },
+    { id: 'd9', name: 'Vector — implantação SP', contact: 'c9', stage: 's4', value: 540000, score: 88, health: 'HEALTHY', tags: ['t1'], owner: 7, age: 11 },
+    { id: 'd10',name: 'Kinetic Labs — POC', contact: 'c10', stage: 's1', value: 18000, score: 44, health: 'RESCUE', tags: ['t3'], owner: 9, age: 25 },
+    { id: 'd11',name: 'Atlas — extensão WMS', contact: 'c1', stage: 's3', value: 86000, score: 70, health: 'HEALTHY', tags: ['t1'], owner: 1, age: 6 },
+    { id: 'd12',name: 'Orbit — multi-tenant',   contact: 'c2', stage: 's4', value: 410000, score: 92, health: 'UPSELL', tags: ['t1','t6'], owner: 2, age: 14 },
+    { id: 'd13',name: 'Cardume — selo de saúde', contact: 'c4', stage: 's5', value: 64000, score: 100, health: 'HEALTHY', tags: ['t3'], owner: 7, age: 38 },
+    { id: 'd14',name: 'Bonsai — selo de saúde',  contact: 'c8', stage: 's6', value: 24000, score: 0, health: 'RESCUE', tags: ['t3'], owner: 3, age: 41 },
+  ];
+
+  const activity = [
+    { kind: 'won',  who: 'Lia Kohatsu',     what: 'fechou',            target: 'Cardume — selo de saúde', detail: 'R$ 64.000', when: 'há 12 min' },
+    { kind: 'move', who: 'Marina Salgado',  what: 'moveu',             target: 'Plataforma Atlas',     detail: 'Diagnóstico DEF → Proposta', when: 'há 38 min' },
+    { kind: 'note', who: 'Beatriz Yoshino', what: 'adicionou nota em', target: 'Arara App — pacote Trial', detail: '“Decisor pediu segunda demo na 6ª”', when: 'há 1 hora' },
+    { kind: 'call', who: 'Tiago Vasques',   what: 'registrou call com',target: 'Henrique Falcão',          detail: '32 min · Atlas',         when: 'há 2 horas' },
+    { kind: 'lost', who: 'Caio Marquesi',   what: 'perdeu',            target: 'Bonsai — selo de saúde',   detail: 'Motivo: orçamento',          when: 'há 3 horas' },
+    { kind: 'move', who: 'Marina Salgado',  what: 'moveu',             target: 'Vector — implantação SP',  detail: 'Proposta → Negociação',      when: 'ontem' },
+  ];
+
+  const customFields = [
+    { name: 'Setor',     type: 'select', values: ['Logística','SaaS','Fintech','Varejo','Saúde','Indústria','Mídia','Agência'] },
+    { name: 'Tamanho',   type: 'select', values: ['10-50','50-100','100-500','500-1000','1000+'] },
+    { name: 'CNPJ',      type: 'mono',   values: [] },
+    { name: 'Origem',    type: 'select', values: ['Inbound','Indicação','Outbound','Evento'] },
+  ];
+
+  return { tenant, me, users, squads, tags, contacts, pipelines, stages, deals, activity, customFields };
+})();
+
+window.fmtBRL = (n) => {
+  if (n == null) return '—';
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(n);
+};
+window.tagOf = (id) => MOCK.tags.find(t => t.id === id);
+window.contactOf = (id) => MOCK.contacts.find(c => c.id === id);
+window.stageOf = (id) => MOCK.stages.find(s => s.id === id);
+window.userOf = (id) => MOCK.users.find(u => u.id === id);
+
+</script>
+<script type="text/babel" data-source="app/components.jsx">
+/* Reusable presentation components */
+
+const toLucideExportName = (name) => String(name || '')
+  .split(/[-_\s]+/)
+  .filter(Boolean)
+  .map(part => part[0].toUpperCase() + part.slice(1))
+  .join('');
+
+const svgAttrMap = {
+  'stroke-width': 'strokeWidth',
+  'stroke-linecap': 'strokeLinecap',
+  'stroke-linejoin': 'strokeLinejoin',
+  'stroke-dasharray': 'strokeDasharray',
+  'stroke-dashoffset': 'strokeDashoffset',
+  'fill-rule': 'fillRule',
+  'clip-rule': 'clipRule',
+};
+
+const normalizeSvgAttrs = (attrs = {}) => Object.fromEntries(
+  Object.entries(attrs).map(([key, value]) => [svgAttrMap[key] || key, value])
+);
+
+const renderLucideNode = ([tag, attrs, children], key) => React.createElement(
+  tag,
+  { key, ...normalizeSvgAttrs(attrs) },
+  children?.map((child, index) => renderLucideNode(child, index))
+);
+
+const Icon = ({ name, size = 16, style = {}, className = '' }) => {
+  const iconNode = window.lucide?.icons?.[toLucideExportName(name)];
+
+  if (!iconNode) {
+    return <span className={className} style={{ width: size, height: size, ...style }} aria-hidden="true"></span>;
+  }
+
+  return (
+    <svg
+      className={`lucide lucide-${name} ${className}`.trim()}
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      style={style}
+      aria-hidden="true"
+    >
+      {iconNode.map((node, index) => renderLucideNode(node, index))}
+    </svg>
+  );
+};
+
+const Avatar = ({ initials, color = 'oklch(0.55 0.18 22)', size = 28, online = false }) => (
+  <div className="avatar-wrap" style={{ width: size, height: size }}>
+    <div className="avatar" style={{
+      width: size, height: size,
+      background: color.includes('linear-gradient') ? color : `linear-gradient(135deg, ${color}, oklch(from ${color} calc(l * 0.85) c h))`,
+      fontSize: size * 0.42,
+    }}>{initials}</div>
+    {online && <div className="online-dot"></div>}
+  </div>
+);
+
+const initialsOf = (name) => name.split(' ').map(s => s[0]).slice(0, 2).join('').toUpperCase();
+
+const Tag = ({ id }) => {
+  const t = tagOf(id);
+  if (!t) return null;
+  return (
+    <span className="tag">
+      <span className="swatch" style={{ background: t.color }}></span>
+      {t.name}
+    </span>
+  );
+};
+
+const HealthPill = ({ value }) => {
+  const map = { HEALTHY: 'health-healthy', STALLED: 'health-stalled', RESCUE: 'health-rescue', UPSELL: 'health-upsell' };
+  const labels = { HEALTHY: 'Healthy', STALLED: 'Stalled', RESCUE: 'Rescue', UPSELL: 'Upsell' };
+  return <span className={`health ${map[value]}`}>{labels[value]}</span>;
+};
+
+const RolePill = ({ role }) => <span className={`role-pill role-${role}`}>{role}</span>;
+
+const Score = ({ value }) => (
+  <span className="score">
+    <span className="score-bar"><span className="fill" style={{ width: `${value}%` }}></span></span>
+    {value}
+  </span>
+);
+
+const Spark = ({ data = [4,7,5,9,8,12,11,14,16,13,17,20], color = 'oklch(0.55 0.18 22)' }) => {
+  const w = 56, h = 32;
+  const max = Math.max(...data), min = Math.min(...data);
+  const path = data.map((v, i) => {
+    const x = (i / (data.length - 1)) * w;
+    const y = h - ((v - min) / (max - min || 1)) * h;
+    return `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)}`;
+  }).join(' ');
+  return (
+    <svg className="kpi-spark" viewBox={`0 0 ${w} ${h}`} fill="none">
+      <path d={path} stroke={color} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+};
+
+const Toggle = ({ on, onChange, label }) => (
+  <div className={`toggle ${on ? 'on' : ''}`} onClick={() => onChange(!on)}>
+    <div className="track"><div className="knob"></div></div>
+    {label && <span className="lbl">{label}</span>}
+  </div>
+);
+
+Object.assign(window, { Icon, Avatar, initialsOf, Tag, HealthPill, RolePill, Score, Spark, Toggle });
+
+</script>
+<script type="text/babel" data-source="app/shell.jsx">
+/* App shell — sidebar nav + topbar */
+
+const NAV = [
+  { section: 'Vendas', items: [
+    { id: 'dashboard',  label: 'Dashboard',  icon: 'layout-dashboard' },
+    { id: 'kanban',     label: 'Kanban',     icon: 'columns-3', badge: '14' },
+    { id: 'contacts',   label: 'Contatos',   icon: 'users-round' },
+    { id: 'pipelines',  label: 'Pipelines',  icon: 'git-branch' },
+  ]},
+  { section: 'Inteligência', items: [
+    { id: 'scoring',    label: 'Scoring & Health', icon: 'gauge' },
+  ]},
+  { section: 'Workspace', items: [
+    { id: 'users',      label: 'Usuários e Times', icon: 'user-cog' },
+    { id: 'tenant',     label: 'Workspace',        icon: 'building-2' },
+    { id: 'api',        label: 'API & Docs',       icon: 'braces' },
+  ]},
+];
+
+const Sidebar = ({ route, setRoute }) => (
+  <aside className="sidebar">
+    <div className="sidebar-brand">
+      <div className="mark">SF</div>
+      <div>
+        <div className="name">SalesForge <span style={{ color: 'oklch(0.78 0.16 25)' }}>CRM</span></div>
+        <div className="sub">DEF CRM · Demo</div>
+      </div>
+    </div>
+    <nav className="sidebar-nav">
+      {NAV.map(group => (
+        <React.Fragment key={group.section}>
+          <div className="sidebar-section">{group.section}</div>
+          {group.items.map(item => (
+            <a key={item.id}
+               className={`sidebar-link ${route === item.id ? 'active' : ''}`}
+               onClick={() => setRoute(item.id)}>
+              <Icon name={item.icon} />
+              <span>{item.label}</span>
+              {item.badge && <span className="badge">{item.badge}</span>}
+            </a>
+          ))}
+        </React.Fragment>
+      ))}
+    </nav>
+    <div className="sidebar-foot">
+      <div className="user-card">
+        <Avatar initials={MOCK.me.initials} color={MOCK.me.color} size={32} online />
+        <div className="meta">
+          <div className="n">{MOCK.me.name}</div>
+          <div className="r">{MOCK.me.role}</div>
+        </div>
+        <button className="icon-btn" style={{ width: 26, height: 26 }} title="Sair" onClick={() => setRoute('login')}>
+          <Icon name="log-out" size={13} />
+        </button>
+      </div>
+    </div>
+  </aside>
+);
+
+const TITLES = {
+  dashboard: { crumb: 'Dashboard', desc: 'Visão geral comercial · pipelines, deals, performance.' },
+  kanban: { crumb: 'Kanban', desc: 'Arraste cards entre stages para mover deals. Clique para abrir o detalhe.' },
+  contacts: { crumb: 'Contatos', desc: 'Pessoas e empresas no seu CRM, com tags e custom fields.' },
+  pipelines: { crumb: 'Pipelines', desc: 'Configure stages, frameworks comerciais e probabilidades.' },
+  users: { crumb: 'Usuários e Times', desc: 'Membros, roles RBAC, squads e atividade.' },
+  tenant: { crumb: 'Workspace', desc: 'Configurações do tenant, branding white-label e plano.' },
+  scoring: { crumb: 'Scoring & Health', desc: 'Regras do engine de score, RuleTrace e thresholds de health.' },
+  api: { crumb: 'API & Docs', desc: 'Documentação OpenAPI, autenticação JWT e endpoints disponíveis.' },
+};
+
+const Topbar = ({ route, setRoute, onSearch }) => {
+  const t = TITLES[route] || { crumb: 'Página', desc: '' };
+  return (
+    <header className="topbar">
+      <div className="crumbs">
+        <span className="seg">Demo</span>
+        <span className="sep">/</span>
+        <span className="now">{t.crumb}</span>
+      </div>
+      <div className="topbar-spacer"></div>
+      <div className="search-box">
+        <Icon name="search" size={14} />
+        <input placeholder="Buscar deals, contatos, empresas..." />
+        <span className="kbd">⌘K</span>
+      </div>
+      <button className="icon-btn" title="Notificações"><Icon name="bell" /><span className="pulse"></span></button>
+      <button className="icon-btn" title="Ajuda"><Icon name="circle-help" /></button>
+      <div className="tenant-pill">
+        <div className="logo">{MOCK.tenant.initials}</div>
+        <span>{MOCK.tenant.name}</span>
+        <span className="dot"></span>
+        <Icon name="chevron-down" size={12} />
+      </div>
+    </header>
+  );
+};
+
+Object.assign(window, { Sidebar, Topbar, NAV });
+
+</script>
+<script type="text/babel" data-source="app/screens/login.jsx">
+/* Login screen */
+
+const LoginScreen = ({ onLogin }) => {
+  const [email, setEmail] = React.useState('marina@demo.example');
+  const [password, setPassword] = React.useState('••••••••••');
+  const [loading, setLoading] = React.useState(false);
+  const [err, setErr] = React.useState(null);
+
+  const submit = (e) => {
+    e.preventDefault();
+    setErr(null);
+    setLoading(true);
+    setTimeout(() => {
+      if (!email.includes('@')) { setErr('E-mail inválido.'); setLoading(false); return; }
+      onLogin();
+    }, 700);
+  };
+
+  return (
+    <div className="login-shell fade-in">
+      <div className="login-side">
+        <div className="login-brand">
+          <div className="mark">SF</div>
+          <div>
+            <div className="name">SalesForge <span style={{ color: 'oklch(0.78 0.16 25)' }}>CRM</span></div>
+            <div className="sub">DEF CRM</div>
+          </div>
+        </div>
+        <div className="login-pull">
+          <div className="eyebrow-mini">Multi-tenant · JWT · RBAC</div>
+          <h1>O closer fecha. <br/>O CRM resolve o resto.</h1>
+          <p>Pipelines, scoring com RuleTrace, deal health e kanban — sob o framework <strong>DEF</strong>, integrado nativamente com BANT, SPIN e GPCT.</p>
+          <div className="login-stats">
+            <div><div className="n">14</div><div className="l">deals abertos</div></div>
+            <div><div className="n">R$ 1,84M</div><div className="l">em pipeline</div></div>
+            <div><div className="n">31%</div><div className="l">win rate</div></div>
+          </div>
+        </div>
+        <div className="login-foot">
+          <span>v1.0 · API</span>
+          <span className="dot-sep">·</span>
+          <span>OpenAPI 3.1</span>
+          <span className="dot-sep">·</span>
+          <span>schema-per-tenant</span>
+        </div>
+      </div>
+
+      <div className="login-form-wrap">
+        <form className="login-form" onSubmit={submit}>
+          <div className="tenant-tag"><span className="dot"></span>Demo Workspace · workspace</div>
+          <h2>Entrar</h2>
+          <p className="sub">Acesse seu pipeline de vendas.</p>
+
+          <label className="label">E-mail corporativo</label>
+          <div className="input-icon">
+            <Icon name="mail" size={14} />
+            <input className="input" value={email} onChange={e => setEmail(e.target.value)} />
+          </div>
+
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
+            <label className="label" style={{ marginTop: 14 }}>Senha</label>
+            <a className="link-min">Esqueci a senha</a>
+          </div>
+          <div className="input-icon">
+            <Icon name="lock" size={14} />
+            <input className="input" type="password" value={password} onChange={e => setPassword(e.target.value)} />
+          </div>
+
+          {err && <div className="form-error"><Icon name="circle-alert" size={13} /> {err}</div>}
+
+          <button type="submit" className="btn btn-primary btn-lg" style={{ width: '100%', marginTop: 18, justifyContent: 'center' }} disabled={loading}>
+            {loading ? <><Icon name="loader-2" size={14} className="spin"/> Autenticando…</> : <>Entrar <Icon name="arrow-right" size={14} /></>}
+          </button>
+
+          <div className="sso-row">
+            <button type="button" className="btn btn-secondary" style={{ flex: 1, justifyContent: 'center' }}>
+              <Icon name="key-round" size={14} /> SSO Empresarial
+            </button>
+            <button type="button" className="btn btn-secondary" style={{ flex: 1, justifyContent: 'center' }}>
+              <Icon name="fingerprint" size={14} /> Passkey
+            </button>
+          </div>
+
+          <div className="form-foot">
+            <Icon name="shield-check" size={12} />
+            <span>JWT assinado · sessão de 12h · 2FA opcional pelo admin</span>
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+};
+
+window.LoginScreen = LoginScreen;
+
+</script>
+<script type="text/babel" data-source="app/screens/dashboard.jsx">
+/* Dashboard */
+
+const KPI = ({ label, icon, value, unit, delta, deltaDir = 'up', sparkColor }) => (
+  <div className="kpi">
+    <Spark color={sparkColor} />
+    <div className="kpi-label"><Icon name={icon} size={12} /> {label}</div>
+    <div className="kpi-value">{value}{unit && <span className="unit">{unit}</span>}</div>
+    {delta != null && (
+      <div className={`kpi-delta ${deltaDir}`}>
+        <Icon name={deltaDir === 'up' ? 'trending-up' : 'trending-down'} size={12} />
+        {delta}
+      </div>
+    )}
+  </div>
+);
+
+const DashboardScreen = ({ onOpenDeal, setRoute }) => {
+  return (
+    <div className="page fade-in-up">
+      <div className="page-head">
+        <div className="titles">
+          <h1>Bom dia, Marina.</h1>
+          <div className="desc">Você tem <strong>3 deals em negociação</strong> e <strong>2 cards em rescue</strong>. Score médio do seu pipeline está em <strong>72</strong>.</div>
+        </div>
+        <div className="actions">
+          <button className="btn btn-secondary"><Icon name="filter" size={13} /> Este mês</button>
+          <button className="btn btn-primary"><Icon name="plus" size={13} /> Novo deal</button>
+        </div>
+      </div>
+
+      <div className="kpi-grid">
+        <KPI label="Deals abertos" icon="folder-open" value="14" delta="+3 vs. mês anterior" sparkColor="oklch(0.55 0.13 245)" />
+        <KPI label="Valor em pipeline" icon="banknote" value="R$ 1,84" unit="M" delta="+12,4%" sparkColor="oklch(0.55 0.18 22)" />
+        <KPI label="Deals ganhos" icon="trophy" value="9" delta="+2" sparkColor="oklch(0.58 0.11 162)" />
+        <KPI label="Deals perdidos" icon="x-circle" value="4" delta="-1" deltaDir="down" sparkColor="oklch(0.55 0.21 28)" />
+        <KPI label="Score médio" icon="gauge" value="72" delta="+4 pts" sparkColor="oklch(0.64 0.13 82)" />
+      </div>
+
+      <div className="dash-grid">
+        <div className="card card-pad">
+          <div className="card-head-row">
+            <div>
+              <h3 className="card-title">Pipelines em andamento</h3>
+              <div className="card-sub">Distribuição por stage · top 3 pipelines</div>
+            </div>
+            <button className="btn btn-ghost btn-sm" onClick={() => setRoute('pipelines')}>Ver todos <Icon name="chevron-right" size={12} /></button>
+          </div>
+
+          {MOCK.pipelines.map(p => (
+            <div className="pipe-row" key={p.id}>
+              <div className="pipe-row-top">
+                <div>
+                  <div className="pipe-name">{p.name}</div>
+                  <div className="pipe-meta"><span className="chip-mini">{p.framework}</span> {p.deals} deals · {fmtBRL(p.value)}</div>
+                </div>
+                <button className="btn btn-ghost btn-sm" onClick={() => setRoute('kanban')}><Icon name="external-link" size={12} /></button>
+              </div>
+              <div className="pipe-strip">
+                {[
+                  ['oklch(0.55 0.13 245)', 28],
+                  ['oklch(0.55 0.13 245 / 0.7)', 22],
+                  ['oklch(0.55 0.18 22 / 0.7)', 18],
+                  ['oklch(0.55 0.18 22)', 12],
+                  ['oklch(0.62 0.16 155)', 14],
+                  ['oklch(0.55 0.21 28 / 0.5)', 6],
+                ].map(([c, w], i) => (
+                  <div key={i} className="seg" style={{ background: c, width: `${w}%` }}></div>
+                ))}
+              </div>
+            </div>
+          ))}
+
+          <div style={{ marginTop: 24 }}>
+            <h3 className="card-title">Health do pipeline principal</h3>
+            <div className="card-sub">Distribuição entre os 14 deals abertos</div>
+            <div className="health-bar">
+              <div className="health-seg" style={{ background: 'oklch(0.62 0.16 155)', width: '52%' }}><span>HEALTHY · 7</span></div>
+              <div className="health-seg" style={{ background: 'oklch(0.7 0.16 82)', width: '21%' }}><span>STALLED · 3</span></div>
+              <div className="health-seg" style={{ background: 'oklch(0.55 0.21 28)', width: '15%' }}><span>RESCUE · 2</span></div>
+              <div className="health-seg" style={{ background: 'oklch(0.55 0.13 245)', width: '12%' }}><span>UPSELL · 2</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div className="card card-pad">
+          <div className="card-head-row">
+            <div>
+              <h3 className="card-title">Atividade recente</h3>
+              <div className="card-sub">Últimas movimentações da equipe</div>
+            </div>
+            <button className="btn btn-ghost btn-sm"><Icon name="history" size={12} /></button>
+          </div>
+          <div className="feed">
+            {MOCK.activity.map((a, i) => (
+              <div className="feed-row" key={i}>
+                <div className={`feed-icon fi-${a.kind}`}>
+                  <Icon name={a.kind === 'won' ? 'trophy' : a.kind === 'lost' ? 'x-circle' : a.kind === 'move' ? 'arrow-right-left' : a.kind === 'note' ? 'sticky-note' : 'phone-call'} />
+                </div>
+                <div>
+                  <div className="text"><strong>{a.who}</strong> {a.what} <strong>{a.target}</strong></div>
+                  <div className="sub">{a.detail}</div>
+                </div>
+                <div className="time">{a.when}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+window.DashboardScreen = DashboardScreen;
+
+</script>
+<script type="text/babel" data-source="app/screens/kanban.jsx">
+/* Kanban Screen — drag/drop deals between stages */
+
+const KanbanCard = ({ deal, onOpen, onDragStart, onDragEnd, dragging }) => {
+  const c = contactOf(deal.contact);
+  const u = userOf(deal.owner);
+  return (
+    <div
+      className={`kanban-card ${dragging ? 'dragging' : ''}`}
+      draggable
+      onClick={() => onOpen(deal)}
+      onDragStart={(e) => { onDragStart(deal); e.dataTransfer.effectAllowed = 'move'; }}
+      onDragEnd={onDragEnd}
+    >
+      <div className="top">
+        <span>#{deal.id.toUpperCase()}</span>
+        <HealthPill value={deal.health} />
+      </div>
+      <div className="deal-name">{deal.name}</div>
+      <div className="contact">
+        <Avatar initials={initialsOf(c.name)} color={u?.color || 'oklch(0.55 0.18 22)'} size={20} />
+        <span className="nm">{c.name} · {c.company}</span>
+      </div>
+      <div className="tags-row">
+        {deal.tags.map(t => <Tag key={t} id={t} />)}
+      </div>
+      <div className="meta-row">
+        <Score value={deal.score} />
+        <span className="value">{fmtBRL(deal.value)}</span>
+      </div>
+    </div>
+  );
+};
+
+const KanbanScreen = ({ onOpenDeal }) => {
+  const [activePipeline, setActivePipeline] = React.useState('p1');
+  const [deals, setDeals] = React.useState(MOCK.deals);
+  const [dragging, setDragging] = React.useState(null);
+  const [overStage, setOverStage] = React.useState(null);
+
+  const stages = MOCK.pipelines.find(p => p.id === activePipeline)?.stages || MOCK.stages;
+
+  const moveTo = (deal, stageId) => {
+    setDeals(prev => prev.map(d => d.id === deal.id ? { ...d, stage: stageId } : d));
+  };
+
+  return (
+    <div className="page fade-in-up" style={{ paddingBottom: 28, display: 'flex', flexDirection: 'column' }}>
+      <div className="page-head">
+        <div className="titles">
+          <h1>Kanban de Deals</h1>
+          <div className="desc">{TITLES.kanban.desc}</div>
+        </div>
+        <div className="actions">
+          <button className="btn btn-secondary"><Icon name="filter" size={13} /> Filtros</button>
+          <button className="btn btn-secondary"><Icon name="users" size={13} /> Owner: Todos</button>
+          <button className="btn btn-primary"><Icon name="plus" size={13} /> Novo deal</button>
+        </div>
+      </div>
+
+      <div className="kanban-toolbar">
+        <div className="pipeline-tabs">
+          {MOCK.pipelines.map(p => (
+            <div key={p.id}
+              className={`pipeline-tab ${activePipeline === p.id ? 'active' : ''}`}
+              onClick={() => setActivePipeline(p.id)}>
+              <Icon name="git-branch" size={12} />
+              {p.name}
+              <span className="badge">{p.deals}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{ flex: 1 }}></div>
+        <span className="chip"><Icon name="dollar-sign" size={12} /> {fmtBRL(MOCK.pipelines.find(p => p.id === activePipeline)?.value || 0)} em pipeline</span>
+        <span className="chip"><Icon name="trending-up" size={12} /> Win rate 31%</span>
+      </div>
+
+      <div className="kanban">
+        {stages.map(stage => {
+          const stageDeals = deals.filter(d => d.stage === stage.id);
+          const total = stageDeals.reduce((s, d) => s + d.value, 0);
+          const colCls = stage.type === 'ganho' ? 'col-won' : stage.type === 'perdido' ? 'col-lost' : '';
+          return (
+            <div
+              key={stage.id}
+              className={`kanban-col ${colCls} ${overStage === stage.id ? 'drag-over' : ''}`}
+              onDragOver={(e) => { e.preventDefault(); setOverStage(stage.id); }}
+              onDragLeave={() => setOverStage(s => s === stage.id ? null : s)}
+              onDrop={(e) => {
+                e.preventDefault();
+                if (dragging) moveTo(dragging, stage.id);
+                setOverStage(null);
+              }}
+            >
+              <div className="kanban-col-head">
+                <span className="dot" style={{ background: stage.color }}></span>
+                <span className="name">{stage.name}</span>
+                <span className="count">{stageDeals.length}</span>
+              </div>
+              <div style={{ padding: '8px 16px 4px', display: 'flex', justifyContent: 'space-between', fontSize: 11, color: 'var(--muted-foreground)', fontFamily: "'JetBrains Mono', monospace" }}>
+                <span>{stage.prob}% prob.</span>
+                <span>{fmtBRL(total)}</span>
+              </div>
+              <div className="kanban-col-body">
+                {stageDeals.map(d => (
+                  <KanbanCard
+                    key={d.id}
+                    deal={d}
+                    onOpen={onOpenDeal}
+                    onDragStart={setDragging}
+                    onDragEnd={() => { setDragging(null); setOverStage(null); }}
+                    dragging={dragging?.id === d.id}
+                  />
+                ))}
+                {stageDeals.length === 0 && (
+                  <div style={{ padding: '20px 8px', textAlign: 'center', fontSize: 11.5, color: 'var(--muted-foreground)' }}>
+                    {dragging ? 'Solte aqui' : 'Sem deals'}
+                  </div>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+window.KanbanScreen = KanbanScreen;
+
+</script>
+<script type="text/babel" data-source="app/screens/deal-drawer.jsx">
+/* Deal detail drawer */
+
+const DealDrawer = ({ deal, onClose }) => {
+  if (!deal) return null;
+  const c = contactOf(deal.contact);
+  const s = stageOf(deal.stage);
+  const u = userOf(deal.owner);
+
+  return (
+    <>
+      <div className="drawer-backdrop" onClick={onClose}></div>
+      <aside className="drawer">
+        <div className="drawer-head">
+          <div className="titles">
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 6 }}>
+              <span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: 'var(--muted-foreground)' }}>#{deal.id.toUpperCase()}</span>
+              <HealthPill value={deal.health} />
+            </div>
+            <h2>{deal.name}</h2>
+            <div className="stage-line">
+              <Icon name="git-branch" size={12} />
+              <span>Pipeline Enterprise</span>
+              <Icon name="chevron-right" size={11} />
+              <span style={{ color: 'var(--foreground)', fontWeight: 600 }}>{s?.name}</span>
+              <span style={{ marginLeft: 'auto', fontFamily: "'JetBrains Mono', monospace" }}>{s?.prob}% prob.</span>
+            </div>
+          </div>
+          <button className="icon-btn" onClick={onClose}><Icon name="x" /></button>
+        </div>
+
+        <div className="drawer-body">
+          <div className="section-row">
+            <div className="field">
+              <span className="k">Valor</span>
+              <span className="v big">{fmtBRL(deal.value)}</span>
+            </div>
+            <div className="field">
+              <span className="k">Score</span>
+              <span className="v big" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                {deal.score}
+                <span className="progress" style={{ flex: 1 }}><span className="fill" style={{ width: `${deal.score}%` }}></span></span>
+              </span>
+            </div>
+          </div>
+
+          <div className="section-row">
+            <div className="field">
+              <span className="k">Contato</span>
+              <span className="v" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Avatar initials={initialsOf(c.name)} color="oklch(0.55 0.18 22)" size={26} />
+                <span>{c.name}<br/><span style={{ fontSize: 11.5, color: 'var(--muted-foreground)', fontWeight: 400 }}>{c.company}</span></span>
+              </span>
+            </div>
+            <div className="field">
+              <span className="k">Owner</span>
+              <span className="v" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <Avatar initials={initialsOf(u.name)} color={u.color} size={26} online={u.status === 'online'} />
+                <span>{u.name}<br/><span style={{ fontSize: 11.5, color: 'var(--muted-foreground)', fontWeight: 400 }}><RolePill role={u.role} /> · {u.squad}</span></span>
+              </span>
+            </div>
+          </div>
+
+          <div className="section-row">
+            <div className="field">
+              <span className="k">Idade no stage</span>
+              <span className="v mono">{deal.age} dias</span>
+            </div>
+            <div className="field">
+              <span className="k">E-mail</span>
+              <span className="v mono" style={{ fontSize: 11.5 }}>{c.email}</span>
+            </div>
+            <div className="field">
+              <span className="k">Telefone</span>
+              <span className="v mono">{c.phone}</span>
+            </div>
+            <div className="field">
+              <span className="k">Setor / Tamanho</span>
+              <span className="v">{c.cf.setor} · {c.cf.tamanho}</span>
+            </div>
+          </div>
+
+          <div className="section-row full-row">
+            <div className="field">
+              <span className="k">Tags</span>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {deal.tags.map(t => <Tag key={t} id={t} />)}
+                <button className="chip" style={{ cursor: 'pointer' }}><Icon name="plus" size={11} /> tag</button>
+              </div>
+            </div>
+          </div>
+
+          <div className="section-row full-row">
+            <div className="field">
+              <span className="k">RuleTrace · explicação do score</span>
+              <div className="rule-trace">
+                <div className="rt-row"><span className="rt-rule">ICP match</span> <span className="rt-pts up">+24</span> <span className="rt-why">setor + tamanho dentro do ICP Enterprise</span></div>
+                <div className="rt-row"><span className="rt-rule">Champion identificado</span> <span className="rt-pts up">+18</span> <span className="rt-why">tag <code>champion</code> no contato principal</span></div>
+                <div className="rt-row"><span className="rt-rule">Engajamento últimos 7d</span> <span className="rt-pts up">+22</span> <span className="rt-why">3 calls + 6 e-mails</span></div>
+                <div className="rt-row"><span className="rt-rule">DEF — Decisão</span> <span className="rt-pts up">+14</span> <span className="rt-why">decisor confirmado em call de 32 min</span></div>
+                <div className="rt-row"><span className="rt-rule">Idade no stage</span> <span className="rt-pts down">-0</span> <span className="rt-why">{deal.age}d (limite 14d)</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div className="section-row full-row">
+            <div className="field">
+              <span className="k">Histórico</span>
+              <div className="timeline">
+                <div className="timeline-item">
+                  <div className="ttl">Movido para {s?.name}</div>
+                  <div className="meta">Marina Salgado · há {deal.age} dias</div>
+                </div>
+                <div className="timeline-item">
+                  <div className="ttl">Call agendada · 32min</div>
+                  <div className="meta">Tiago Vasques · há 6 dias · framework DEF aplicado</div>
+                </div>
+                <div className="timeline-item">
+                  <div className="ttl">Score recalculado: 56 → {deal.score}</div>
+                  <div className="meta">Engine · há 6 dias · regras: ICP, Champion, Engajamento</div>
+                </div>
+                <div className="timeline-item">
+                  <div className="ttl">Deal criado a partir de Indicação</div>
+                  <div className="meta">Beatriz Yoshino · há {deal.age + 14} dias</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="drawer-foot">
+          <button className="btn btn-secondary"><Icon name="pencil" size={13} /> Editar</button>
+          <button className="btn btn-secondary"><Icon name="arrow-right-left" size={13} /> Mover stage</button>
+          <div style={{ flex: 1 }}></div>
+          <button className="btn btn-secondary" style={{ borderColor: 'oklch(0.55 0.21 28 / 0.4)', color: 'oklch(0.42 0.18 28)' }}>
+            <Icon name="x-circle" size={13} /> Marcar como perdido
+          </button>
+          <button className="btn btn-primary" style={{ background: 'linear-gradient(180deg, oklch(0.62 0.16 155), oklch(0.5 0.14 155))', boxShadow: '0 4px 14px oklch(0.62 0.16 155 / 0.3)' }}>
+            <Icon name="trophy" size={13} /> Marcar como ganho
+          </button>
+        </div>
+      </aside>
+    </>
+  );
+};
+
+window.DealDrawer = DealDrawer;
+
+</script>
+<script type="text/babel" data-source="app/screens/contacts.jsx">
+/* Contacts list */
+
+const ContactsScreen = () => {
+  const [q, setQ] = React.useState('');
+  const [activeTags, setActiveTags] = React.useState([]);
+  const [selected, setSelected] = React.useState(null);
+
+  const filtered = MOCK.contacts.filter(c => {
+    const m = (c.name + c.email + c.phone + c.company).toLowerCase().includes(q.toLowerCase());
+    const t = activeTags.length === 0 || c.tags.some(t => activeTags.includes(t));
+    return m && t;
+  });
+
+  return (
+    <div className="page fade-in-up">
+      <div className="page-head">
+        <div className="titles">
+          <h1>Contatos</h1>
+          <div className="desc">{TITLES.contacts.desc}</div>
+        </div>
+        <div className="actions">
+          <button className="btn btn-secondary"><Icon name="upload" size={13} /> Importar</button>
+          <button className="btn btn-primary"><Icon name="user-plus" size={13} /> Novo contato</button>
+        </div>
+      </div>
+
+      <div className="filter-row">
+        <div className="search-box" style={{ width: 360 }}>
+          <Icon name="search" size={14} />
+          <input placeholder="Nome, e-mail, telefone..." value={q} onChange={e => setQ(e.target.value)} />
+        </div>
+        <div className="tag-filter">
+          <span style={{ fontSize: 11, color: 'var(--muted-foreground)', textTransform: 'uppercase', letterSpacing: '0.06em', fontWeight: 600 }}>Tags:</span>
+          {MOCK.tags.map(t => (
+            <button key={t.id}
+              className={`chip ${activeTags.includes(t.id) ? 'chip-active' : ''}`}
+              style={activeTags.includes(t.id) ? { borderColor: t.color, background: `${t.color.replace(')', ' / 0.1)').replace('oklch(', 'oklch(')}` } : {}}
+              onClick={() => setActiveTags(a => a.includes(t.id) ? a.filter(x => x !== t.id) : [...a, t.id])}>
+              <span className="swatch" style={{ width: 6, height: 6, borderRadius: 999, background: t.color }}></span>
+              {t.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="table-wrap">
+        <table className="table">
+          <thead>
+            <tr>
+              <th>Contato</th>
+              <th>Empresa · Setor</th>
+              <th>Telefone</th>
+              <th>Tags</th>
+              <th>Atualizado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {filtered.map(c => (
+              <tr key={c.id} onClick={() => setSelected(c)}>
+                <td>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                    <Avatar initials={initialsOf(c.name)} color="oklch(0.55 0.18 22)" size={28} />
+                    <div>
+                      <div className="nm">{c.name} {c.dup && <span className="dup-flag" title="Possível duplicação"><Icon name="copy" size={10} /> dup</span>}</div>
+                      <div className="sub">{c.email}</div>
+                    </div>
+                  </div>
+                </td>
+                <td>
+                  <div className="nm">{c.company}</div>
+                  <div className="sub">{c.cf.setor} · {c.cf.tamanho}</div>
+                </td>
+                <td><span style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 12 }}>{c.phone}</span></td>
+                <td>
+                  <div style={{ display: 'flex', gap: 4, flexWrap: 'wrap' }}>
+                    {c.tags.map(t => <Tag key={t} id={t} />)}
+                  </div>
+                </td>
+                <td><span className="sub">{c.last}</span></td>
+                <td><Icon name="chevron-right" size={14} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {selected && (
+        <>
+          <div className="drawer-backdrop" onClick={() => setSelected(null)}></div>
+          <aside className="drawer">
+            <div className="drawer-head">
+              <div className="titles">
+                <div style={{ fontFamily: "'JetBrains Mono', monospace", fontSize: 11, color: 'var(--muted-foreground)', marginBottom: 4 }}>#{selected.id.toUpperCase()}</div>
+                <h2>{selected.name}</h2>
+                <div className="stage-line"><Icon name="building" size={12} /> {selected.company}</div>
+              </div>
+              <button className="icon-btn" onClick={() => setSelected(null)}><Icon name="x" /></button>
+            </div>
+            <div className="drawer-body">
+              <div className="section-row">
+                <div className="field"><span className="k">E-mail</span><span className="v mono" style={{ fontSize: 12 }}>{selected.email}</span></div>
+                <div className="field"><span className="k">Telefone</span><span className="v mono">{selected.phone}</span></div>
+              </div>
+              <div className="section-row">
+                <div className="field"><span className="k">Setor</span><span className="v">{selected.cf.setor}</span></div>
+                <div className="field"><span className="k">Tamanho</span><span className="v">{selected.cf.tamanho}</span></div>
+              </div>
+              <div className="section-row full-row">
+                <div className="field">
+                  <span className="k">Tags</span>
+                  <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                    {selected.tags.map(t => <Tag key={t} id={t} />)}
+                    <button className="chip"><Icon name="plus" size={11} /> tag</button>
+                  </div>
+                </div>
+              </div>
+              <div className="section-row full-row">
+                <div className="field">
+                  <span className="k">Custom fields</span>
+                  <div className="cf-list">
+                    {MOCK.customFields.map(cf => (
+                      <div key={cf.name} className="cf-item">
+                        <span className="cf-name">{cf.name}</span>
+                        <span className="cf-val">{selected.cf[cf.name.toLowerCase()] || '—'}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              {selected.dup && (
+                <div className="dup-banner">
+                  <Icon name="copy" size={13} />
+                  <div>
+                    <strong>Possível duplicação detectada</strong>
+                    <div style={{ fontSize: 11.5, color: 'var(--muted-foreground)', marginTop: 2 }}>Outro contato com o mesmo telefone foi encontrado. Mesclar registros?</div>
+                  </div>
+                  <button className="btn btn-secondary btn-sm">Revisar</button>
+                </div>
+              )}
+            </div>
+            <div className="drawer-foot">
+              <button className="btn btn-secondary"><Icon name="pencil" size={13} /> Editar</button>
+              <button className="btn btn-secondary"><Icon name="phone" size={13} /> Ligar</button>
+              <div style={{ flex: 1 }}></div>
+              <button className="btn btn-primary"><Icon name="plus" size={13} /> Novo deal</button>
+            </div>
+          </aside>
+        </>
+      )}
+    </div>
+  );
+};
+
+window.ContactsScreen = ContactsScreen;
+
+</script>
+<script type="text/babel" data-source="app/screens/pipelines.jsx">
+/* Pipelines configuration screen */
+
+const PipelinesScreen = () => {
+  const [active, setActive] = React.useState('p1');
+  const pipeline = MOCK.pipelines.find(p => p.id === active);
+  const stages = pipeline?.stages?.length ? pipeline.stages : MOCK.pipelines[0].stages;
+
+  return (
+    <div className="page fade-in-up">
+      <div className="page-head">
+        <div className="titles">
+          <h1>Pipelines</h1>
+          <div className="desc">{TITLES.pipelines.desc}</div>
+        </div>
+        <div className="actions">
+          <button className="btn btn-primary"><Icon name="plus" size={13} /> Novo pipeline</button>
+        </div>
+      </div>
+
+      <div className="pipelines-layout">
+        <div className="pipelines-list">
+          {MOCK.pipelines.map(p => (
+            <div key={p.id} className={`pipe-list-item ${active === p.id ? 'active' : ''}`} onClick={() => setActive(p.id)}>
+              <div className="pli-top">
+                <div className="pli-name">{p.name}</div>
+                {p.default && <span className="chip" style={{ padding: '1px 8px', fontSize: 10 }}>Padrão</span>}
+              </div>
+              <div className="pli-meta">
+                <span className="chip-mini">{p.framework}</span>
+                <span>{p.deals} deals</span>
+                <span>·</span>
+                <span>{fmtBRL(p.value)}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div>
+          <div className="card card-pad">
+            <div className="card-head-row">
+              <div>
+                <h3 className="card-title">{pipeline?.name}</h3>
+                <div className="card-sub">Framework comercial · stages · probabilidade · cor</div>
+              </div>
+              <div style={{ display: 'flex', gap: 6 }}>
+                <button className="btn btn-secondary btn-sm"><Icon name="copy" size={12} /> Duplicar</button>
+                <button className="btn btn-secondary btn-sm"><Icon name="settings-2" size={12} /> Configurar</button>
+              </div>
+            </div>
+
+            <div className="framework-row">
+              <span className="label" style={{ marginBottom: 0, marginRight: 12 }}>Framework</span>
+              {['DEF','BANT','SPIN','GPCT'].map(fw => (
+                <button key={fw}
+                  className={`fw-pill ${pipeline?.framework === fw ? 'active' : ''}`}>
+                  {fw}
+                </button>
+              ))}
+              <span style={{ fontSize: 11.5, color: 'var(--muted-foreground)', marginLeft: 12 }}>
+                {pipeline?.framework === 'DEF' && 'Diagnóstico · Estratégia · Fechamento'}
+                {pipeline?.framework === 'BANT' && 'Budget · Authority · Need · Timing'}
+                {pipeline?.framework === 'SPIN' && 'Situation · Problem · Implication · Need-payoff'}
+                {pipeline?.framework === 'GPCT' && 'Goals · Plans · Challenges · Timeline'}
+              </span>
+            </div>
+
+            <div style={{ marginTop: 24 }}>
+              <span className="label">Stages</span>
+              <div className="stage-builder">
+                {stages.map((s, i) => (
+                  <React.Fragment key={s.id}>
+                    <div className="stage-block">
+                      <div className="head">
+                        <button className="grip" style={{ background: 'none', border: 0, padding: 0 }}><Icon name="grip-vertical" size={14} /></button>
+                        <span className="dot" style={{ background: s.color }}></span>
+                        <span className="name">{s.name}</span>
+                      </div>
+                      <span className={`type-pill type-${s.type}`}>{s.type}</span>
+                      <div className="meta">
+                        <span><Icon name="percent" size={11} /> {s.prob}% prob.</span>
+                        <span><Icon name="folder" size={11} /> {MOCK.deals.filter(d => d.stage === s.id).length} deals</span>
+                      </div>
+                    </div>
+                    {i < stages.length - 1 && <div className="stage-arrow"><Icon name="chevron-right" /></div>}
+                  </React.Fragment>
+                ))}
+                <button className="stage-add" title="Adicionar stage">
+                  <Icon name="plus" size={16} />
+                </button>
+              </div>
+            </div>
+
+            <div className="pipe-config-grid">
+              <div className="cfg-card">
+                <div className="cfg-name"><Icon name="bell" size={13} /> Auto-rotting</div>
+                <div className="cfg-val">Cards ficam <strong>amarelos</strong> em 14d, <strong>vermelhos</strong> em 28d</div>
+                <Toggle on={true} onChange={() => {}} />
+              </div>
+              <div className="cfg-card">
+                <div className="cfg-name"><Icon name="shuffle" size={13} /> Round-robin</div>
+                <div className="cfg-val">Distribuir novos deals entre <strong>4 closers</strong></div>
+                <Toggle on={true} onChange={() => {}} />
+              </div>
+              <div className="cfg-card">
+                <div className="cfg-name"><Icon name="check-check" size={13} /> Required fields</div>
+                <div className="cfg-val">Bloquear movimentação para <strong>Negociação</strong> sem proposta anexa</div>
+                <Toggle on={false} onChange={() => {}} />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+window.PipelinesScreen = PipelinesScreen;
+
+</script>
+<script type="text/babel" data-source="app/screens/users.jsx">
+/* Users / Squads / Workspace / Scoring / API screens */
+
+const UsersScreen = () => {
+  const [tab, setTab] = React.useState('users');
+  return (
+    <div className="page fade-in-up">
+      <div className="page-head">
+        <div className="titles">
+          <h1>Usuários e Times</h1>
+          <div className="desc">{TITLES.users.desc}</div>
+        </div>
+        <div className="actions">
+          <button className="btn btn-secondary"><Icon name="users" size={13} /> Novo squad</button>
+          <button className="btn btn-primary"><Icon name="user-plus" size={13} /> Convidar usuário</button>
+        </div>
+      </div>
+
+      <div className="tabs">
+        <button className={`tab ${tab==='users'?'active':''}`} onClick={() => setTab('users')}>Membros · {MOCK.users.length}</button>
+        <button className={`tab ${tab==='squads'?'active':''}`} onClick={() => setTab('squads')}>Squads · {MOCK.squads.length}</button>
+        <button className={`tab ${tab==='roles'?'active':''}`} onClick={() => setTab('roles')}>Roles RBAC</button>
+      </div>
+
+      {tab === 'users' && (
+        <div className="table-wrap">
+          <table className="table">
+            <thead>
+              <tr>
+                <th>Membro</th>
+                <th>Role</th>
+                <th>Squad</th>
+                <th>Status</th>
+                <th>Última atividade</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {MOCK.users.map(u => (
+                <tr key={u.id}>
+                  <td>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+                      <Avatar initials={initialsOf(u.name)} color={u.color} size={30} online={u.status==='online'} />
+                      <div>
+                        <div className="nm">{u.name}</div>
+                        <div className="sub">{u.email}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td><RolePill role={u.role} /></td>
+                  <td>{u.squad}</td>
+                  <td>
+                    <span className={`status-${u.status}`}>
+                      <span className="status-dot"></span>
+                      {u.status === 'online' ? 'Online' : u.status === 'away' ? 'Ausente' : 'Offline'}
+                    </span>
+                  </td>
+                  <td><span className="sub">{u.last}</span></td>
+                  <td><Icon name="more-horizontal" size={14} /></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+
+      {tab === 'squads' && (
+        <div className="squad-grid">
+          {MOCK.squads.map(s => (
+            <div className="card card-pad" key={s.name}>
+              <div className="squad-head">
+                <div className="squad-mark"><Icon name="users" size={16} /></div>
+                <div>
+                  <div className="squad-name">{s.name}</div>
+                  <div className="squad-leader">Liderado por {s.leader}</div>
+                </div>
+                <button className="icon-btn"><Icon name="more-horizontal" /></button>
+              </div>
+              <div className="squad-focus">{s.focus}</div>
+              <div className="squad-stats">
+                <span><strong>{s.members}</strong> membros</span>
+                <span>·</span>
+                <span><strong>{Math.floor(Math.random()*8)+3}</strong> deals abertos</span>
+              </div>
+              <div className="squad-avatars">
+                {MOCK.users.filter(u => u.squad === s.name).map(u => (
+                  <Avatar key={u.id} initials={initialsOf(u.name)} color={u.color} size={26} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {tab === 'roles' && (
+        <div className="roles-grid">
+          {[
+            { r: 'EMPRESARIO', desc: 'Acesso total · billing · governance · audit log', perms: ['Tenant', 'Billing', 'Audit', 'Users', 'Pipelines', 'Deals'] },
+            { r: 'ADMIN',      desc: 'Configuração do workspace · usuários · pipelines · scoring', perms: ['Users', 'Pipelines', 'Scoring', 'Deals', 'Reports'] },
+            { r: 'GESTOR',     desc: 'Visão completa do squad · forecasting · reassign', perms: ['Squad', 'Reports', 'Deals (own squad)', 'Users (read)'] },
+            { r: 'CLOSER',     desc: 'Gerencia seus próprios deals · move stages · win/lose', perms: ['Deals (own)', 'Contacts', 'Activities'] },
+            { r: 'SDR',        desc: 'Qualifica e cria deals · sem permissão de fechar', perms: ['Contacts', 'Deals (create)', 'Activities'] },
+          ].map(role => (
+            <div className="card card-pad" key={role.r}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 8 }}>
+                <RolePill role={role.r} />
+              </div>
+              <div className="role-desc">{role.desc}</div>
+              <div className="role-perms">
+                {role.perms.map(p => <span key={p} className="chip" style={{ fontSize: 11 }}><Icon name="check" size={10} /> {p}</span>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+window.UsersScreen = UsersScreen;
+
+</script>
+<script type="text/babel" data-source="app/screens/tenant.jsx">
+/* Workspace / Tenant settings */
+
+const TenantScreen = () => {
+  return (
+    <div className="page fade-in-up page-narrow">
+      <div className="page-head">
+        <div className="titles">
+          <h1>Workspace</h1>
+          <div className="desc">{TITLES.tenant.desc}</div>
+        </div>
+        <div className="actions">
+          <button className="btn btn-secondary"><Icon name="external-link" size={13} /> Visualizar como workspace</button>
+          <button className="btn btn-primary"><Icon name="save" size={13} /> Salvar alterações</button>
+        </div>
+      </div>
+
+      <div className="tenant-grid">
+        <div className="card card-pad">
+          <h3 className="card-title">Identidade</h3>
+          <div className="card-sub">Esta empresa aparece para todos os usuários do tenant</div>
+
+          <div className="logo-row">
+            <div className="logo-big">{MOCK.tenant.initials}</div>
+            <div>
+              <button className="btn btn-secondary btn-sm"><Icon name="upload" size={12} /> Upload do logo</button>
+              <div style={{ fontSize: 11.5, color: 'var(--muted-foreground)', marginTop: 6 }}>SVG ou PNG · 256×256 mínimo</div>
+            </div>
+          </div>
+
+          <div style={{ marginTop: 18 }}>
+            <label className="label">Nome da empresa</label>
+            <input className="input" defaultValue={MOCK.tenant.name} />
+          </div>
+          <div style={{ marginTop: 12 }}>
+            <label className="label">Slug (subdomínio)</label>
+            <div className="slug-box">
+              <input className="input" defaultValue={MOCK.tenant.slug} style={{ borderRight: 0, borderTopRightRadius: 0, borderBottomRightRadius: 0 }} />
+              <span className="slug-suffix">.salesforge.example</span>
+            </div>
+          </div>
+          <div style={{ marginTop: 12 }}>
+            <label className="label">Domínio personalizado</label>
+            <input className="input" defaultValue={MOCK.tenant.domain} />
+            <div style={{ fontSize: 11, color: 'var(--muted-foreground)', marginTop: 4, fontFamily: "'JetBrains Mono', monospace" }}>
+              CNAME → cname.salesforge.example · SSL automático via Let's Encrypt
+            </div>
+          </div>
+        </div>
+
+        <div className="card card-pad">
+          <h3 className="card-title">White-label</h3>
+          <div className="card-sub">Personalize a aparência para usuários finais</div>
+
+          <div className="wl-toggle">
+            <Toggle on={MOCK.tenant.whitelabel} onChange={() => {}} label="White-label ativado" />
+            <span className="chip" style={{ borderColor: 'oklch(0.55 0.18 22 / 0.4)', color: 'oklch(0.42 0.16 22)' }}>
+              <Icon name="sparkles" size={11} /> Plano {MOCK.tenant.plan}
+            </span>
+          </div>
+
+          <div className="wl-preview">
+            <div className="wl-preview-mock" style={{ background: MOCK.tenant.primary }}>
+              <div className="wl-mock-side">
+                <div className="wl-mock-logo">{MOCK.tenant.initials}</div>
+                <div className="wl-mock-line"></div>
+                <div className="wl-mock-line short"></div>
+                <div className="wl-mock-line"></div>
+              </div>
+              <div className="wl-mock-content">
+                <div className="wl-mock-bar"></div>
+                <div className="wl-mock-grid">
+                  <div></div><div></div><div></div>
+                </div>
+              </div>
+            </div>
+            <div className="wl-preview-meta">
+              <span style={{ fontSize: 11, color: 'var(--muted-foreground)' }}>Preview</span>
+              <span className="chip-mini" style={{ background: MOCK.tenant.primary, color: 'white' }}>{MOCK.tenant.primary}</span>
+            </div>
+          </div>
+
+          <div style={{ marginTop: 14 }}>
+            <label className="label">Cor primária</label>
+            <div className="color-row">
+              {['#5e4cc4', '#c44c4c', '#4cc488', '#c4884c', '#1c1a15'].map(c => (
+                <div key={c} className={`color-dot ${c === MOCK.tenant.primary ? 'on' : ''}`} style={{ background: c }}></div>
+              ))}
+              <input className="input" style={{ width: 110, fontFamily: "'JetBrains Mono', monospace", fontSize: 12 }} defaultValue={MOCK.tenant.primary} />
+            </div>
+          </div>
+        </div>
+
+        <div className="card card-pad">
+          <h3 className="card-title">Plano e uso</h3>
+          <div className="card-sub">Faturamento mensal · ciclo de 30 dias</div>
+
+          <div className="plan-pill">
+            <div className="plan-name">{MOCK.tenant.plan}</div>
+            <div className="plan-price">R$ 12.800<span>/mês</span></div>
+          </div>
+
+          <div className="usage">
+            <div className="usage-row">
+              <div className="usage-label"><span>Seats</span><span className="mono">{MOCK.tenant.seatsUsed} / {MOCK.tenant.seats}</span></div>
+              <div className="progress"><div className="fill" style={{ width: `${(MOCK.tenant.seatsUsed / MOCK.tenant.seats) * 100}%` }}></div></div>
+            </div>
+            <div className="usage-row">
+              <div className="usage-label"><span>Deals/mês</span><span className="mono">214 / 1.000</span></div>
+              <div className="progress"><div className="fill" style={{ width: '21%' }}></div></div>
+            </div>
+            <div className="usage-row">
+              <div className="usage-label"><span>Storage</span><span className="mono">3,2 / 50 GB</span></div>
+              <div className="progress"><div className="fill" style={{ width: '6%' }}></div></div>
+            </div>
+          </div>
+
+          <button className="btn btn-secondary" style={{ width: '100%', justifyContent: 'center', marginTop: 14 }}>
+            <Icon name="trending-up" size={13} /> Mudar plano
+          </button>
+        </div>
+
+        <div className="card card-pad">
+          <h3 className="card-title">Segurança e infra</h3>
+          <div className="card-sub">Multi-tenancy isolada com schema-per-tenant</div>
+
+          <div className="infra-list">
+            <div className="infra-row"><Icon name="database" size={14} /> <strong>Schema dedicado:</strong> <code>tenant_demo</code></div>
+            <div className="infra-row"><Icon name="shield" size={14} /> <strong>JWT:</strong> RS256 · rotação 12h</div>
+            <div className="infra-row"><Icon name="lock-keyhole" size={14} /> <strong>2FA:</strong> obrigatório para ADMIN e EMPRESARIO</div>
+            <div className="infra-row"><Icon name="hard-drive" size={14} /> <strong>Backup:</strong> diário · retenção 90 dias</div>
+            <div className="infra-row"><Icon name="map-pin" size={14} /> <strong>Região:</strong> sa-east-1 · São Paulo</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+window.TenantScreen = TenantScreen;
+
+</script>
+<script type="text/babel" data-source="app/screens/scoring.jsx">
+/* Scoring & Health screen */
+
+const ScoringScreen = () => {
+  const [rules, setRules] = React.useState([
+    { id: 'r1', name: 'ICP match', cond: 'Setor ∈ ICP AND Tamanho ≥ 100', pts: 24, on: true },
+    { id: 'r2', name: 'Champion identificado', cond: 'tag = "champion" no contato', pts: 18, on: true },
+    { id: 'r3', name: 'Engajamento últimos 7d', cond: 'calls ≥ 2 OR e-mails ≥ 4', pts: 22, on: true },
+    { id: 'r4', name: 'DEF — Decisão confirmada', cond: 'def.decisao_confirmada = true', pts: 14, on: true },
+    { id: 'r5', name: 'Idade no stage > 14d', cond: 'days_in_stage > 14', pts: -8, on: true },
+    { id: 'r6', name: 'Sem atividade 7d', cond: 'last_touch_days > 7', pts: -12, on: true },
+    { id: 'r7', name: 'Renovação próxima', cond: 'has_tag("renovacao") AND end_date < 60d', pts: 10, on: false },
+  ]);
+
+  const total = rules.filter(r => r.on).reduce((s, r) => s + Math.max(r.pts, 0), 0);
+
+  return (
+    <div className="page fade-in-up">
+      <div className="page-head">
+        <div className="titles">
+          <h1>Scoring & Health</h1>
+          <div className="desc">{TITLES.scoring.desc}</div>
+        </div>
+        <div className="actions">
+          <button className="btn btn-secondary"><Icon name="play" size={13} /> Re-rodar engine</button>
+          <button className="btn btn-primary"><Icon name="plus" size={13} /> Nova regra</button>
+        </div>
+      </div>
+
+      <div className="scoring-layout">
+        <div className="card card-pad">
+          <div className="card-head-row">
+            <div>
+              <h3 className="card-title">Regras de score</h3>
+              <div className="card-sub">Aplicadas em ordem · pontuação somada · cap em 100</div>
+            </div>
+            <span className="chip"><Icon name="zap" size={11} /> {rules.filter(r => r.on).length} ativas</span>
+          </div>
+
+          <div className="rules-list">
+            {rules.map(r => (
+              <div key={r.id} className={`rule-row ${!r.on ? 'off' : ''}`}>
+                <Toggle on={r.on} onChange={(v) => setRules(rs => rs.map(x => x.id === r.id ? { ...x, on: v } : x))} />
+                <div className="rule-meta">
+                  <div className="rule-name">{r.name}</div>
+                  <code className="rule-cond">{r.cond}</code>
+                </div>
+                <div className={`rule-pts ${r.pts >= 0 ? 'up' : 'down'}`}>
+                  {r.pts >= 0 ? '+' : ''}{r.pts}
+                </div>
+                <button className="icon-btn" style={{ width: 28, height: 28 }}><Icon name="more-horizontal" size={13} /></button>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          <div className="card card-pad">
+            <h3 className="card-title">Preview · deal exemplo</h3>
+            <div className="card-sub">Atlas Logistics · R$ 184.000</div>
+            <div className="score-preview">
+              <svg viewBox="0 0 100 100" className="score-ring">
+                <circle cx="50" cy="50" r="42" stroke="oklch(0.92 0.005 80)" strokeWidth="8" fill="none" />
+                <circle cx="50" cy="50" r="42" stroke="url(#sg)" strokeWidth="8" fill="none"
+                  strokeDasharray="263.9" strokeDashoffset={263.9 - (263.9 * 78 / 100)}
+                  strokeLinecap="round" transform="rotate(-90 50 50)" />
+                <defs>
+                  <linearGradient id="sg" x1="0" x2="1">
+                    <stop offset="0%" stopColor="oklch(0.62 0.16 155)" />
+                    <stop offset="60%" stopColor="oklch(0.7 0.16 82)" />
+                    <stop offset="100%" stopColor="oklch(0.55 0.18 22)" />
+                  </linearGradient>
+                </defs>
+              </svg>
+              <div className="score-num">78<span>/100</span></div>
+              <HealthPill value="HEALTHY" />
+            </div>
+          </div>
+
+          <div className="card card-pad">
+            <h3 className="card-title">Thresholds de health</h3>
+            <div className="card-sub">Quando um deal vira Stalled, Rescue ou Upsell</div>
+            <div className="threshold-list">
+              <div className="th-row">
+                <span className="health health-stalled">Stalled</span>
+                <span className="th-rule">Sem atividade <strong>≥ 7d</strong> em stage aberto</span>
+              </div>
+              <div className="th-row">
+                <span className="health health-rescue">Rescue</span>
+                <span className="th-rule">Score <strong>&lt; 50</strong> ou idade no stage <strong>&gt; 28d</strong></span>
+              </div>
+              <div className="th-row">
+                <span className="health health-upsell">Upsell</span>
+                <span className="th-rule">Tag <code>renovacao</code> + score <strong>≥ 80</strong></span>
+              </div>
+              <div className="th-row">
+                <span className="health health-healthy">Healthy</span>
+                <span className="th-rule">Default · todas as outras condições</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+window.ScoringScreen = ScoringScreen;
+
+</script>
+<script type="text/babel" data-source="app/screens/api.jsx">
+/* API & Docs screen */
+
+const ApiScreen = () => {
+  const endpoints = [
+    { method: 'POST',   path: '/auth/login',                 desc: 'Autenticação · retorna JWT' },
+    { method: 'GET',    path: '/tenants/:slug',              desc: 'Workspace do tenant atual' },
+    { method: 'GET',    path: '/users',                      desc: 'Lista membros · filtros por role e squad' },
+    { method: 'POST',   path: '/users',                      desc: 'Convidar usuário · role obrigatória' },
+    { method: 'GET',    path: '/contacts',                   desc: 'Lista paginada · busca · tags · custom fields' },
+    { method: 'POST',   path: '/contacts',                   desc: 'Cria contato · checa duplicação automática' },
+    { method: 'GET',    path: '/pipelines',                  desc: 'Pipelines do tenant · stages aninhados' },
+    { method: 'POST',   path: '/pipelines/:id/stages',       desc: 'Adiciona stage ordenado' },
+    { method: 'GET',    path: '/deals',                      desc: 'Lista deals · filtra por pipeline, stage, owner' },
+    { method: 'PATCH',  path: '/deals/:id/move',             desc: 'Move deal entre stages · valida policy' },
+    { method: 'POST',   path: '/deals/:id/win',              desc: 'Marca como ganho · dispara hooks' },
+    { method: 'POST',   path: '/deals/:id/lose',             desc: 'Marca como perdido · motivo obrigatório' },
+    { method: 'POST',   path: '/scoring/rules',              desc: 'CRUD de regras de score' },
+    { method: 'GET',    path: '/scoring/trace/:dealId',      desc: 'RuleTrace · explicação do score' },
+  ];
+
+  const methodColor = {
+    GET: 'oklch(0.55 0.13 245)',
+    POST: 'oklch(0.62 0.16 155)',
+    PATCH: 'oklch(0.7 0.16 82)',
+    DELETE: 'oklch(0.55 0.21 28)',
+  };
+
+  return (
+    <div className="page fade-in-up page-narrow">
+      <div className="page-head">
+        <div className="titles">
+          <h1>API & Documentação</h1>
+          <div className="desc">{TITLES.api.desc}</div>
+        </div>
+        <div className="actions">
+          <button className="btn btn-secondary"><Icon name="download" size={13} /> openapi.yaml</button>
+          <button className="btn btn-primary"><Icon name="external-link" size={13} /> Abrir Swagger UI</button>
+        </div>
+      </div>
+
+      <div className="api-banner">
+        <div className="api-banner-mark"><Icon name="braces" size={20} /></div>
+        <div style={{ flex: 1 }}>
+          <div className="api-banner-title">A API do SalesForge CRM está documentada e protegida.</div>
+          <div className="api-banner-sub">OpenAPI 3.1 · gerado automaticamente a partir das policy classes do backend. Todos os endpoints requerem JWT e respeitam o RBAC do tenant.</div>
+        </div>
+        <div className="api-banner-meta">
+          <div><span className="k">VERSION</span><span className="v">v1.0</span></div>
+          <div><span className="k">UPTIME</span><span className="v">99,98%</span></div>
+          <div><span className="k">P95</span><span className="v">142ms</span></div>
+        </div>
+      </div>
+
+      <div className="api-layout">
+        <div className="card card-pad">
+          <h3 className="card-title">Autenticação</h3>
+          <div className="card-sub">JWT assinado em RS256 · payload inclui <code>tenant_id</code> e <code>role</code></div>
+          <pre className="code-block">{`POST /auth/login
+{
+  "email": "marina@demo.example",
+  "password": "••••••••"
+}
+
+→ 200 OK
+{
+  "access_token": "eyJhbGciOiJSUzI1NiI...",
+  "expires_in": 43200,
+  "tenant": "demo",
+  "role": "CLOSER"
+}`}</pre>
+
+          <h3 className="card-title" style={{ marginTop: 24 }}>Headers obrigatórios</h3>
+          <pre className="code-block">{`Authorization: Bearer <jwt>
+X-Tenant-Slug: demo
+Content-Type: application/json`}</pre>
+        </div>
+
+        <div className="card card-pad">
+          <h3 className="card-title">Endpoints disponíveis</h3>
+          <div className="card-sub">{endpoints.length} endpoints · agrupados por recurso</div>
+          <div className="endpoint-list">
+            {endpoints.map(e => (
+              <div className="endpoint-row" key={e.path + e.method}>
+                <span className="ep-method" style={{ background: `${methodColor[e.method]}1f`, color: methodColor[e.method] }}>{e.method}</span>
+                <code className="ep-path">{e.path}</code>
+                <span className="ep-desc">{e.desc}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div className="api-extras">
+        <div className="card card-pad extra-card">
+          <Icon name="git-merge" size={18} />
+          <div className="x-title">CI/CD com cobertura</div>
+          <div className="x-desc">Pipeline com testes unitários, integração e contract tests · cobertura mínima 85%.</div>
+        </div>
+        <div className="card card-pad extra-card">
+          <Icon name="webhook" size={18} />
+          <div className="x-title">Webhooks</div>
+          <div className="x-desc">Eventos: <code>deal.won</code>, <code>deal.lost</code>, <code>deal.moved</code>, <code>contact.created</code>.</div>
+        </div>
+        <div className="card card-pad extra-card">
+          <Icon name="shield-check" size={18} />
+          <div className="x-title">Policy classes</div>
+          <div className="x-desc">RBAC enforcement no backend via Policy classes · negação por padrão.</div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+window.ApiScreen = ApiScreen;
+
+</script>
+<script type="text/babel" data-source="app/app.jsx">
+/* App entrypoint */
+
+const App = () => {
+  const [authed, setAuthed] = React.useState(false);
+  const [route, setRoute] = React.useState('dashboard');
+  const [openDeal, setOpenDeal] = React.useState(null);
+
+  if (!authed) return <LoginScreen onLogin={() => setAuthed(true)} />;
+
+  return (
+    <div className="app-shell">
+      <Sidebar route={route} setRoute={(r) => { setRoute(r); setOpenDeal(null); }} />
+      <div className="main">
+        <Topbar route={route} setRoute={setRoute} />
+        {route === 'dashboard' && <DashboardScreen onOpenDeal={setOpenDeal} setRoute={setRoute} />}
+        {route === 'kanban'    && <KanbanScreen onOpenDeal={setOpenDeal} />}
+        {route === 'contacts'  && <ContactsScreen />}
+        {route === 'pipelines' && <PipelinesScreen />}
+        {route === 'users'     && <UsersScreen />}
+        {route === 'tenant'    && <TenantScreen />}
+        {route === 'scoring'   && <ScoringScreen />}
+        {route === 'api'       && <ApiScreen />}
+      </div>
+      {openDeal && <DealDrawer deal={openDeal} onClose={() => setOpenDeal(null)} />}
+    </div>
+  );
+};
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+</script>
+
+</body>
+</html>

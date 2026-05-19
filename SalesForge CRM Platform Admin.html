@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SalesForge CRM — Platform Admin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="app/tokens.css">
+<link rel="stylesheet" href="app/styles.css">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+
+<style>
+  html, body, #root { height: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse 75% 46% at 80% -10%, oklch(0.55 0.18 22 / 0.08), transparent 60%),
+      radial-gradient(ellipse 55% 44% at 0% 90%, oklch(0.55 0.13 245 / 0.06), transparent 62%),
+      var(--background);
+  }
+  .admin-shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); min-height: 100vh; }
+  .admin-sidebar { background: var(--sidebar); color: var(--sidebar-foreground); border-right: 1px solid var(--sidebar-border); display: flex; flex-direction: column; min-height: 100vh; }
+  .admin-brand { display: flex; gap: 12px; align-items: center; padding: 22px 20px 18px; border-bottom: 1px solid var(--sidebar-border); }
+  .admin-mark { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: white; background: linear-gradient(135deg, oklch(0.64 0.18 22), oklch(0.50 0.13 245)); box-shadow: 0 4px 14px oklch(0.55 0.18 22 / 0.36), inset 0 1px 0 oklch(1 0 0 / 0.2); font-family: var(--font-display); font-weight: 800; }
+  .admin-brand .name { font-family: var(--font-display); font-weight: 800; font-size: 14.5px; color: oklch(0.95 0.004 80); letter-spacing: -0.02em; }
+  .admin-brand .sub { font-size: 10.5px; color: var(--sidebar-muted); text-transform: uppercase; letter-spacing: .08em; margin-top: 2px; }
+  .admin-nav { padding: 16px 12px; flex: 1; overflow: auto; }
+  .admin-section { font-size: 10px; color: var(--sidebar-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; padding: 0 12px; margin: 18px 0 7px; }
+  .admin-link { width: 100%; border: 0; display: flex; gap: 11px; align-items: center; padding: 8px 12px; border-radius: 8px; background: transparent; color: var(--sidebar-foreground); font-size: 13px; font-weight: 600; text-align: left; }
+  .admin-link svg { color: var(--sidebar-muted); }
+  .admin-link:hover { background: var(--sidebar-accent); }
+  .admin-link.active { background: oklch(0.64 0.18 22 / .14); color: oklch(0.96 0.005 30); box-shadow: inset 2px 0 0 oklch(0.64 0.18 22); }
+  .admin-link.active svg { color: oklch(0.78 0.16 25); }
+  .admin-sidebar-foot { padding: 14px; border-top: 1px solid var(--sidebar-border); }
+  .admin-user { display: flex; gap: 10px; align-items: center; padding: 10px; border: 1px solid oklch(1 0 0 / .06); border-radius: 10px; background: oklch(1 0 0 / .03); }
+  .admin-user .avatar { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; background: linear-gradient(135deg, oklch(0.55 0.13 245), oklch(0.52 0.13 325)); font-size: 12px; color: white; font-family: var(--font-display); font-weight: 800; }
+  .admin-user .n { color: oklch(0.95 0.004 80); font-size: 12.5px; font-weight: 700; }
+  .admin-user .r { color: var(--sidebar-muted); font-size: 10px; letter-spacing: .06em; text-transform: uppercase; }
+  .admin-main { min-width: 0; display: flex; flex-direction: column; }
+  .admin-topbar { height: 58px; display: flex; align-items: center; gap: 16px; padding: 0 28px; border-bottom: 1px solid var(--border); background: var(--surface-2); backdrop-filter: blur(16px) saturate(1.6); }
+  .admin-crumb { display: flex; gap: 8px; align-items: center; font-size: 12.5px; color: var(--muted-foreground); }
+  .admin-crumb strong { color: var(--foreground); font-family: var(--font-display); font-size: 14px; }
+  .admin-search { margin-left: auto; width: min(360px, 36vw); display: flex; align-items: center; gap: 8px; border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; background: var(--surface-1); }
+  .admin-search input { border: 0; outline: 0; background: transparent; width: 100%; color: var(--foreground); font-size: 13px; }
+  .global-pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--surface-1); border-radius: 999px; padding: 7px 10px; font-size: 12px; font-weight: 700; }
+  .page { flex: 1; overflow: auto; padding: 28px 28px 72px; }
+  .admin-page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 22px; }
+  .admin-page-head h1 { margin: 0; font-family: var(--font-display); font-size: 28px; letter-spacing: -.025em; }
+  .admin-page-head p { margin: 5px 0 0; color: var(--muted-foreground); max-width: 700px; line-height: 1.5; font-size: 13.5px; }
+  .admin-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .stat-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; }
+  .stat-card { position: relative; overflow: hidden; padding: 17px 18px; min-height: 118px; }
+  .stat-card::after { content: ''; position: absolute; inset: auto -20px -42px auto; width: 120px; height: 120px; border-radius: 999px; background: var(--tone, oklch(0.55 0.18 22 / .08)); }
+  .stat-label { display: flex; gap: 7px; align-items: center; color: var(--muted-foreground); font-size: 10.5px; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; }
+  .stat-value { font-family: var(--font-display); font-weight: 800; font-size: 29px; letter-spacing: -.035em; line-height: 1; margin-top: 12px; }
+  .stat-note { margin-top: 10px; color: var(--muted-foreground); font-size: 11.5px; font-family: 'JetBrains Mono', monospace; }
+  .grid-2 { display: grid; grid-template-columns: 1.35fr .75fr; gap: 18px; margin-top: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card-title { margin: 0; font-family: var(--font-display); font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+  .card-sub { margin-top: 3px; color: var(--muted-foreground); font-size: 12.5px; }
+  .row-list { margin-top: 16px; display: flex; flex-direction: column; }
+  .list-row { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--border); }
+  .list-row:last-child { border-bottom: 0; }
+  .tenant-logo { width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; color: white; font-family: var(--font-display); font-weight: 800; background: linear-gradient(135deg, var(--c1), var(--c2)); box-shadow: inset 0 1px 0 oklch(1 0 0 / .2); overflow: hidden; }
+  .tenant-logo img { width: 100%; height: 100%; object-fit: cover; }
+  .row-name { font-weight: 800; font-size: 13.5px; }
+  .row-meta { color: var(--muted-foreground); font-size: 12px; margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
+  .status-pill, .plan-pill, .severity-pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .status-active, .sev-info, .svc-healthy { background: oklch(0.62 0.16 155 / .14); color: oklch(0.36 0.12 155); }
+  .status-trial, .sev-warning, .svc-degraded { background: oklch(0.68 0.13 82 / .18); color: oklch(0.42 0.12 75); }
+  .status-suspended, .sev-error, .svc-down { background: oklch(0.55 0.21 28 / .14); color: oklch(0.42 0.18 28); }
+  .plan-pill { background: var(--secondary); color: var(--secondary-foreground); }
+  .table-card { overflow: hidden; padding: 0; }
+  .table-toolbar { display: flex; gap: 10px; flex-wrap: wrap; padding: 16px; border-bottom: 1px solid var(--border); }
+  .table-toolbar .input, .table-toolbar select { max-width: 260px; }
+  select.input { appearance: none; }
+  .admin-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .admin-table th { text-align: left; padding: 12px 16px; color: var(--muted-foreground); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; border-bottom: 1px solid var(--border); }
+  .admin-table td { padding: 13px 16px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .admin-table tr:hover td { background: oklch(0.55 0.18 22 / .035); }
+  .metric-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .mini-metric { padding: 14px; border-radius: var(--radius-lg); background: var(--surface-1); border: 1px solid var(--border); }
+  .mini-metric .k { color: var(--muted-foreground); font-size: 10.5px; text-transform: uppercase; font-weight: 800; letter-spacing: .06em; }
+  .mini-metric .v { margin-top: 6px; font-family: var(--font-display); font-size: 22px; font-weight: 800; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .form-grid .span-2 { grid-column: 1 / -1; }
+  .provision { margin-top: 18px; display: flex; flex-direction: column; gap: 10px; }
+  .step { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; padding: 12px; border-radius: var(--radius-lg); background: var(--surface-1); border: 1px solid var(--border); }
+  .step-dot { width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; background: var(--secondary); color: var(--muted-foreground); }
+  .step.done .step-dot { background: oklch(0.62 0.16 155 / .14); color: oklch(0.36 0.12 155); }
+  .step.running .step-dot { background: oklch(0.55 0.18 22 / .14); color: oklch(0.45 0.18 22); }
+  .spin { animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .detail-hero { display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: center; margin-bottom: 18px; }
+  .detail-identity { display: flex; gap: 14px; align-items: center; }
+  .detail-identity .tenant-logo { width: 56px; height: 56px; border-radius: 14px; font-size: 18px; }
+  .kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .kv { padding: 12px; border: 1px solid var(--border); border-radius: var(--radius-lg); background: var(--surface-1); }
+  .kv .k { color: var(--muted-foreground); font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; font-weight: 800; }
+  .kv .v { margin-top: 5px; font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 12px; word-break: break-all; }
+  .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .service-card { padding: 18px; }
+  .service-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+  .latency { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 800; }
+  .log-row { display: grid; grid-template-columns: 160px 130px 90px 150px 1fr; gap: 14px; align-items: center; padding: 13px 16px; border-bottom: 1px solid var(--border); }
+  .log-row.header { color: var(--muted-foreground); font-size: 10.5px; text-transform: uppercase; letter-spacing: .08em; font-weight: 800; }
+  .login-admin { min-height: 100vh; display: grid; grid-template-columns: .95fr 1fr; background: var(--background); }
+  .login-command { color: white; background: radial-gradient(ellipse 80% 60% at 80% 0%, oklch(0.55 0.18 22 / .28), transparent 60%), linear-gradient(135deg, oklch(0.10 0.012 260), oklch(0.08 0.008 55)); padding: 44px 56px; display: flex; flex-direction: column; justify-content: space-between; }
+  .eyebrow-mini { display: inline-flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; margin-bottom: 24px; }
+  .login-command h1 { font-family: var(--font-display); font-size: 56px; line-height: .95; letter-spacing: -.045em; margin: 0; max-width: 560px; }
+  .login-command p { color: oklch(0.78 0.006 80); line-height: 1.55; max-width: 560px; }
+  .login-panel { display: grid; place-items: center; padding: 32px; }
+  .login-card { width: min(430px, 100%); }
+  .form-error { display: flex; gap: 8px; align-items: center; margin-top: 12px; padding: 10px 12px; border-radius: 9px; background: oklch(0.55 0.21 28 / .12); color: oklch(0.42 0.18 28); font-size: 12px; font-weight: 700; }
+  .empty { padding: 32px; text-align: center; color: var(--muted-foreground); }
+  @media (max-width: 1220px) { .stat-grid { grid-template-columns: repeat(3, 1fr); } .grid-2, .service-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 820px) { .admin-shell { grid-template-columns: 1fr; } .admin-sidebar { display: none; } .login-admin { grid-template-columns: 1fr; } .login-command { min-height: 420px; } .admin-topbar { padding: 0 16px; } .admin-search { display: none; } .page { padding: 20px 16px 56px; } .stat-grid, .grid-3, .metric-grid, .form-grid, .kv-grid { grid-template-columns: 1fr; } .log-row { grid-template-columns: 1fr; gap: 6px; } .admin-table { min-width: 880px; } .table-card { overflow-x: auto; } }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useMemo, useState } = React;
+
+const toLucideExportName = (name) => String(name || '').split(/[-_\s]+/).filter(Boolean).map(part => part[0].toUpperCase() + part.slice(1)).join('');
+const svgAttrMap = { 'stroke-width': 'strokeWidth', 'stroke-linecap': 'strokeLinecap', 'stroke-linejoin': 'strokeLinejoin', 'stroke-dasharray': 'strokeDasharray', 'stroke-dashoffset': 'strokeDashoffset', 'fill-rule': 'fillRule', 'clip-rule': 'clipRule' };
+const normalizeSvgAttrs = (attrs = {}) => Object.fromEntries(Object.entries(attrs).map(([key, value]) => [svgAttrMap[key] || key, value]));
+const renderLucideNode = ([tag, attrs, children], key) => React.createElement(tag, { key, ...normalizeSvgAttrs(attrs) }, children?.map((child, index) => renderLucideNode(child, index)));
+const Icon = ({ name, size = 16, className = '', style = {} }) => {
+  const iconNode = window.lucide?.icons?.[toLucideExportName(name)];
+  if (!iconNode) return <span className={className} style={{ width: size, height: size, ...style }} aria-hidden="true" />;
+  return <svg className={`lucide lucide-${name} ${className}`.trim()} xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={style} aria-hidden="true">{iconNode.map((node, index) => renderLucideNode(node, index))}</svg>;
+};
+
+const fmtBRL = (v) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 }).format(v);
+const initials = (name) => name.split(' ').map(p => p[0]).slice(0, 2).join('').toUpperCase();
+
+const seedTenants = [
+  { id: 'ten_demo_01', name: 'Demo Workspace', slug: 'demo', plan: 'enterprise', status: 'active', schemaName: 'tenant_demo', createdAt: '2026-04-12T10:20:00Z', usersCount: 48, contactsCount: 1840, pipelinesCount: 5, openDealsCount: 214, wonDealsCount: 76, pipelineValue: 1840000, logoUrl: '', colors: ['oklch(0.55 0.18 22)', 'oklch(0.50 0.13 245)'], settings: { leadLockTtlSeconds: 900, assignmentAlgorithm: 'round_robin' } },
+  { id: 'ten_atlas_02', name: 'Atlas Logistics', slug: 'atlas', plan: 'pro', status: 'active', schemaName: 'tenant_atlas', createdAt: '2026-04-20T13:42:00Z', usersCount: 31, contactsCount: 920, pipelinesCount: 4, openDealsCount: 88, wonDealsCount: 31, pipelineValue: 740000, logoUrl: '', colors: ['oklch(0.55 0.13 245)', 'oklch(0.58 0.11 162)'], settings: { leadLockTtlSeconds: 600, assignmentAlgorithm: 'least_busy' } },
+  { id: 'ten_cobalto_03', name: 'Cobalto Cloud', slug: 'cobalto', plan: 'starter', status: 'trial', schemaName: 'tenant_cobalto', createdAt: '2026-04-27T09:10:00Z', usersCount: 9, contactsCount: 210, pipelinesCount: 2, openDealsCount: 34, wonDealsCount: 5, pipelineValue: 122000, logoUrl: '', colors: ['oklch(0.52 0.13 325)', 'oklch(0.55 0.13 245)'], settings: { leadLockTtlSeconds: 450, assignmentAlgorithm: 'manual' } },
+  { id: 'ten_terra_04', name: 'Terra Nova Energia', slug: 'terra-nova', plan: 'enterprise', status: 'active', schemaName: 'tenant_terra_nova', createdAt: '2026-03-28T16:05:00Z', usersCount: 64, contactsCount: 2310, pipelinesCount: 7, openDealsCount: 302, wonDealsCount: 109, pipelineValue: 3120000, logoUrl: '', colors: ['oklch(0.58 0.11 162)', 'oklch(0.64 0.13 82)'], settings: { leadLockTtlSeconds: 1200, assignmentAlgorithm: 'round_robin' } },
+  { id: 'ten_pixel_05', name: 'PixelCare Saúde', slug: 'pixelcare', plan: 'pro', status: 'suspended', schemaName: 'tenant_pixelcare', createdAt: '2026-02-11T11:30:00Z', usersCount: 22, contactsCount: 670, pipelinesCount: 3, openDealsCount: 0, wonDealsCount: 18, pipelineValue: 0, logoUrl: '', colors: ['oklch(0.55 0.21 28)', 'oklch(0.52 0.13 325)'], settings: { leadLockTtlSeconds: 600, assignmentAlgorithm: 'least_busy' } },
+  { id: 'ten_vector_06', name: 'Vector FinOps', slug: 'vector-finops', plan: 'trial', status: 'trial', schemaName: 'tenant_vector_finops', createdAt: '2026-04-30T18:22:00Z', usersCount: 6, contactsCount: 86, pipelinesCount: 1, openDealsCount: 11, wonDealsCount: 0, pipelineValue: 38000, logoUrl: '', colors: ['oklch(0.64 0.13 82)', 'oklch(0.55 0.18 22)'], settings: { leadLockTtlSeconds: 300, assignmentAlgorithm: 'manual' } },
+].map(t => ({ ...t, plan: t.plan === 'trial' ? 'starter' : t.plan }));
+
+const healthServices = [
+  { id: 'postgres', name: 'PostgreSQL', icon: 'database', status: 'healthy', latency: 24, checkedAt: '20:17:02', message: 'Schemas de tenants respondendo normalmente.' },
+  { id: 'redis', name: 'Redis', icon: 'box', status: 'healthy', latency: 8, checkedAt: '20:17:04', message: 'Cache e locks com baixa latência.' },
+  { id: 'rabbit', name: 'RabbitMQ', icon: 'workflow', status: 'degraded', latency: 118, checkedAt: '20:16:59', message: 'Fila de migrations com pequeno atraso.' },
+  { id: 'api', name: 'API', icon: 'server', status: 'healthy', latency: 142, checkedAt: '20:17:06', message: 'P95 dentro do SLO operacional.' },
+  { id: 'swagger', name: 'Swagger Docs', icon: 'braces', status: 'healthy', latency: 63, checkedAt: '20:17:01', message: 'Documentação protegida disponível.' },
+  { id: 'backup', name: 'Backup/Restore', icon: 'hard-drive', status: 'degraded', latency: 310, checkedAt: '20:15:44', message: 'Último backup validado, restore drill pendente.' },
+];
+
+const baseEvents = [
+  { at: '2026-05-01 20:12', type: 'admin.login', severity: 'info', tenant: '-', message: 'Platform admin Marina acessou o console global.' },
+  { at: '2026-05-01 19:58', type: 'tenant.created', severity: 'info', tenant: 'Vector FinOps', message: 'Tenant criado em plano starter trial.' },
+  { at: '2026-05-01 19:59', type: 'schema.provisioned', severity: 'info', tenant: 'Vector FinOps', message: 'Schema tenant_vector_finops provisionado com sucesso.' },
+  { at: '2026-05-01 20:01', type: 'migrations.applied', severity: 'info', tenant: 'Vector FinOps', message: 'Migrations iniciais aplicadas.' },
+  { at: '2026-05-01 20:04', type: 'health.failed', severity: 'warning', tenant: '-', message: 'RabbitMQ respondeu acima do threshold por 2 checks.' },
+  { at: '2026-04-30 17:42', type: 'plan.changed', severity: 'info', tenant: 'Atlas Logistics', message: 'Plano alterado de starter para pro.' },
+  { at: '2026-04-29 09:18', type: 'tenant.suspended', severity: 'warning', tenant: 'PixelCare Saúde', message: 'Tenant suspenso por inadimplência.' },
+];
+
+const labels = {
+  active: 'Ativo', trial: 'Trial', suspended: 'Suspenso',
+  starter: 'Starter', pro: 'Pro', enterprise: 'Enterprise',
+  healthy: 'Healthy', degraded: 'Degraded', down: 'Down',
+  info: 'Info', warning: 'Warning', error: 'Error',
+  round_robin: 'Round-robin', least_busy: 'Least busy', manual: 'Manual',
+};
+
+function TenantLogo({ tenant, size = 36 }) {
+  const c1 = tenant.colors?.[0] || 'oklch(0.55 0.18 22)';
+  const c2 = tenant.colors?.[1] || 'oklch(0.55 0.13 245)';
+  return <div className="tenant-logo" style={{ '--c1': c1, '--c2': c2, width: size, height: size }}>{tenant.logoUrl ? <img src={tenant.logoUrl} /> : initials(tenant.name)}</div>;
+}
+function StatusPill({ status }) { return <span className={`status-pill status-${status}`}><span>●</span>{labels[status]}</span>; }
+function PlanPill({ plan }) { return <span className="plan-pill">{labels[plan]}</span>; }
+function SeverityPill({ severity }) { return <span className={`severity-pill sev-${severity}`}>{labels[severity]}</span>; }
+
+function Login({ onLogin }) {
+  const [loading, setLoading] = useState(false);
+  const [err, setErr] = useState('');
+  const [email, setEmail] = useState('admin@salesforge.example');
+  const submit = (e) => {
+    e.preventDefault();
+    setErr('');
+    setLoading(true);
+    setTimeout(() => {
+      if (!email.includes('@salesforge.example')) { setErr('Use um e-mail de Platform Admin válido.'); setLoading(false); return; }
+      onLogin();
+    }, 700);
+  };
+  return (
+    <div className="login-admin">
+      <section className="login-command">
+        <div className="admin-brand" style={{ padding: 0, border: 0 }}>
+          <div className="admin-mark">SF</div>
+          <div><div className="name">SalesForge CRM</div><div className="sub">Platform Admin</div></div>
+        </div>
+        <div>
+          <div className="eyebrow-mini" style={{ color: 'oklch(0.78 0.16 25)', border: '1px solid oklch(0.64 0.18 22 / .35)', background: 'oklch(0.64 0.18 22 / .12)' }}>Global control plane</div>
+          <h1>Operação multi-tenant sob controle.</h1>
+          <p>Console administrativo para provisionar tenants, acompanhar infraestrutura e auditar eventos críticos da plataforma DEF CRM.</p>
+        </div>
+        <div className="login-stats">
+          <div><div className="n">6</div><div className="l">tenants</div></div>
+          <div><div className="n">180</div><div className="l">usuários</div></div>
+          <div><div className="n">99,98%</div><div className="l">uptime API</div></div>
+        </div>
+      </section>
+      <section className="login-panel">
+        <form className="card card-pad login-card" onSubmit={submit}>
+          <div className="global-pill"><Icon name="shield-check" size={14} /> Acesso restrito da plataforma</div>
+          <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 30, margin: '22px 0 4px' }}>Entrar no Admin</h2>
+          <p className="card-sub" style={{ marginBottom: 22 }}>Use credenciais globais, separadas dos tenants.</p>
+          <label className="label">E-mail</label>
+          <input className="input" value={email} onChange={e => setEmail(e.target.value)} />
+          <label className="label" style={{ marginTop: 14 }}>Senha</label>
+          <input className="input" type="password" defaultValue="••••••••••" />
+          {err && <div className="form-error"><Icon name="circle-alert" size={14} /> {err}</div>}
+          <button className="btn btn-primary btn-lg" style={{ width: '100%', justifyContent: 'center', marginTop: 18 }} disabled={loading}>
+            {loading ? <><Icon name="loader-2" className="spin" size={14} /> Validando acesso</> : <>Entrar <Icon name="arrow-right" size={14} /></>}
+          </button>
+        </form>
+      </section>
+    </div>
+  );
+}
+
+function Layout({ route, setRoute, children }) {
+  const nav = [
+    ['Operação', [['dashboard', 'Dashboard', 'layout-dashboard'], ['tenants', 'Tenants', 'building-2'], ['new', 'Criar tenant', 'plus']]],
+    ['Observabilidade', [['health', 'Health', 'activity'], ['logs', 'Logs', 'scroll-text']]],
+  ];
+  const title = { dashboard: 'Dashboard', tenants: 'Tenants', new: 'Criar tenant', detail: 'Detalhe do tenant', edit: 'Editar tenant', health: 'Health', logs: 'Logs operacionais' }[route.name] || 'Platform Admin';
+  return (
+    <div className="admin-shell">
+      <aside className="admin-sidebar">
+        <div className="admin-brand"><div className="admin-mark">SF</div><div><div className="name">SalesForge CRM</div><div className="sub">Platform Admin</div></div></div>
+        <nav className="admin-nav">
+          {nav.map(([section, items]) => <React.Fragment key={section}><div className="admin-section">{section}</div>{items.map(([name, label, icon]) => <button key={name} className={`admin-link ${route.name === name ? 'active' : ''}`} onClick={() => setRoute({ name })}><Icon name={icon} size={16} /> {label}</button>)}</React.Fragment>)}
+        </nav>
+        <div className="admin-sidebar-foot"><div className="admin-user"><div className="avatar">MS</div><div><div className="n">Marina Salgado</div><div className="r">Platform Admin</div></div></div></div>
+      </aside>
+      <main className="admin-main">
+        <header className="admin-topbar">
+          <div className="admin-crumb"><span>SalesForge CRM</span><span>/</span><strong>{title}</strong></div>
+          <div className="admin-search"><Icon name="search" size={14} /><input placeholder="Buscar tenants, slugs, eventos..." /></div>
+          <div className="global-pill"><span style={{ color: 'oklch(0.36 0.12 155)' }}>●</span> Global</div>
+        </header>
+        {children}
+      </main>
+    </div>
+  );
+}
+
+function PageHead({ title, desc, children }) {
+  return <div className="admin-page-head"><div><h1>{title}</h1><p>{desc}</p></div><div className="admin-actions">{children}</div></div>;
+}
+
+function Dashboard({ tenants, events, setRoute }) {
+  const totalUsers = tenants.reduce((s, t) => s + t.usersCount, 0);
+  const mrr = tenants.reduce((s, t) => s + ({ starter: 1800, pro: 6200, enterprise: 12800 }[t.plan] || 0), 0);
+  const stats = [
+    ['building-2', 'Total tenants', tenants.length, '+2 este mês', 'oklch(0.55 0.18 22 / .08)'],
+    ['check-circle-2', 'Ativos', tenants.filter(t => t.status === 'active').length, 'operando', 'oklch(0.62 0.16 155 / .10)'],
+    ['clock-3', 'Trial', tenants.filter(t => t.status === 'trial').length, 'em avaliação', 'oklch(0.68 0.13 82 / .12)'],
+    ['pause-circle', 'Suspensos', tenants.filter(t => t.status === 'suspended').length, 'atenção', 'oklch(0.55 0.21 28 / .10)'],
+    ['users', 'Usuários', totalUsers, 'global', 'oklch(0.55 0.13 245 / .10)'],
+    ['badge-dollar-sign', 'MRR estimado', fmtBRL(mrr), 'mockado', 'oklch(0.52 0.13 325 / .10)'],
+  ];
+  return <div className="page fade-in-up"><PageHead title="Dashboard Platform Admin" desc="Visão global dos tenants, receita estimada e sinais operacionais da plataforma."><button className="btn btn-primary" onClick={() => setRoute({ name: 'new' })}><Icon name="plus" size={13} /> Novo tenant</button></PageHead>
+    <div className="stat-grid">{stats.map(([icon, label, value, note, tone]) => <div className="card stat-card" style={{ '--tone': tone }} key={label}><div className="stat-label"><Icon name={icon} size={12} /> {label}</div><div className="stat-value">{value}</div><div className="stat-note">{note}</div></div>)}</div>
+    <div className="grid-2">
+      <div className="card card-pad"><h3 className="card-title">Últimos tenants criados</h3><div className="card-sub">Provisionamentos recentes do control plane</div><div className="row-list">{tenants.slice().sort((a,b) => b.createdAt.localeCompare(a.createdAt)).slice(0,5).map(t => <div className="list-row" key={t.id}><TenantLogo tenant={t} /><div><div className="row-name">{t.name}</div><div className="row-meta">{t.slug} · {t.schemaName}</div></div><StatusPill status={t.status} /></div>)}</div></div>
+      <div className="card card-pad"><h3 className="card-title">Alertas operacionais</h3><div className="card-sub">Eventos que pedem atenção da plataforma</div><div className="row-list">{events.filter(e => e.severity !== 'info').map(e => <div className="list-row" style={{ gridTemplateColumns: '30px 1fr' }} key={e.at + e.type}><div className="feed-icon fi-lost"><Icon name="triangle-alert" size={14} /></div><div><div className="row-name">{e.type}</div><div className="row-meta">{e.message}</div></div></div>)}</div></div>
+    </div>
+  </div>;
+}
+
+function Tenants({ tenants, setTenants, setRoute }) {
+  const [q, setQ] = useState('');
+  const [plan, setPlan] = useState('all');
+  const [status, setStatus] = useState('all');
+  const filtered = tenants.filter(t => (t.name.toLowerCase().includes(q.toLowerCase()) || t.slug.includes(q.toLowerCase())) && (plan === 'all' || t.plan === plan) && (status === 'all' || t.status === status)).sort((a,b) => b.createdAt.localeCompare(a.createdAt));
+  const toggleStatus = (tenant) => setTenants(ts => ts.map(t => t.id === tenant.id ? { ...t, status: t.status === 'suspended' ? 'active' : 'suspended' } : t));
+  return <div className="page fade-in-up"><PageHead title="Tenants" desc="Gestão global dos workspaces white-label, planos, status e volume operacional."><button className="btn btn-primary" onClick={() => setRoute({ name: 'new' })}><Icon name="plus" size={13} /> Criar tenant</button></PageHead>
+    <div className="card table-card">
+      <div className="table-toolbar"><input className="input" placeholder="Buscar nome ou slug" value={q} onChange={e => setQ(e.target.value)} /><select className="input" value={plan} onChange={e => setPlan(e.target.value)}><option value="all">Todos os planos</option><option value="starter">Starter</option><option value="pro">Pro</option><option value="enterprise">Enterprise</option></select><select className="input" value={status} onChange={e => setStatus(e.target.value)}><option value="all">Todos os status</option><option value="active">Ativo</option><option value="trial">Trial</option><option value="suspended">Suspenso</option></select></div>
+      <table className="admin-table"><thead><tr><th>Tenant</th><th>Slug</th><th>Plano</th><th>Status</th><th>Criado</th><th>Usuários</th><th>Deals</th><th>Ações</th></tr></thead><tbody>{filtered.map(t => <tr key={t.id}><td><div style={{ display: 'flex', gap: 10, alignItems: 'center' }}><TenantLogo tenant={t} /><strong>{t.name}</strong></div></td><td><code>{t.slug}</code></td><td><PlanPill plan={t.plan} /></td><td><StatusPill status={t.status} /></td><td>{new Date(t.createdAt).toLocaleDateString('pt-BR')}</td><td>{t.usersCount}</td><td>{t.openDealsCount}</td><td><div className="admin-actions"><button className="btn btn-secondary btn-sm" onClick={() => setRoute({ name: 'detail', id: t.id })}><Icon name="eye" size={12} /> Ver</button><button className="btn btn-secondary btn-sm" onClick={() => setRoute({ name: 'edit', id: t.id })}><Icon name="pencil" size={12} /> Editar</button><button className="btn btn-ghost btn-sm" onClick={() => toggleStatus(t)}>{t.status === 'suspended' ? 'Reativar' : 'Suspender'}</button></div></td></tr>)}</tbody></table>
+      {!filtered.length && <div className="empty">Nenhum tenant encontrado para os filtros atuais.</div>}
+    </div>
+  </div>;
+}
+
+function CreateTenant({ setTenants, setEvents, setRoute }) {
+  const [form, setForm] = useState({ name: 'Atlas Growth', slug: 'atlas-growth', plan: 'pro', logoUrl: '', leadLockTtlSeconds: 600, assignmentAlgorithm: 'round_robin' });
+  const [running, setRunning] = useState(false);
+  const [done, setDone] = useState(0);
+  const steps = ['Cria tenant', 'Provisiona schema PostgreSQL', 'Executa migrations', 'Confirma sucesso'];
+  const submit = (e) => {
+    e.preventDefault();
+    setRunning(true); setDone(0);
+    steps.forEach((_, i) => setTimeout(() => setDone(i + 1), 650 * (i + 1)));
+    setTimeout(() => {
+      const tenant = { id: `ten_${Date.now()}`, name: form.name, slug: form.slug, plan: form.plan, status: 'trial', schemaName: `tenant_${form.slug.replaceAll('-', '_')}`, createdAt: new Date().toISOString(), usersCount: 1, contactsCount: 0, pipelinesCount: 0, openDealsCount: 0, wonDealsCount: 0, pipelineValue: 0, logoUrl: form.logoUrl, colors: ['oklch(0.55 0.18 22)', 'oklch(0.55 0.13 245)'], settings: { leadLockTtlSeconds: Number(form.leadLockTtlSeconds), assignmentAlgorithm: form.assignmentAlgorithm } };
+      setTenants(ts => [tenant, ...ts]);
+      setEvents(es => [{ at: new Date().toLocaleString('pt-BR'), type: 'tenant.created', severity: 'info', tenant: tenant.name, message: `Tenant ${tenant.slug} criado e provisionado.` }, ...es]);
+      setTimeout(() => setRoute({ name: 'detail', id: tenant.id }), 650);
+    }, 3300);
+  };
+  const update = (k, v) => setForm(f => ({ ...f, [k]: v }));
+  return <div className="page fade-in-up"><PageHead title="Criar Tenant" desc="Simule o fluxo completo de criação, schema-per-tenant e migrations iniciais."><button className="btn btn-secondary" onClick={() => setRoute({ name: 'tenants' })}><Icon name="arrow-left" size={13} /> Voltar</button></PageHead>
+    <div className="grid-2"><form className="card card-pad" onSubmit={submit}><div className="form-grid"><div><label className="label">Nome</label><input className="input" value={form.name} onChange={e => update('name', e.target.value)} /></div><div><label className="label">Slug</label><input className="input" value={form.slug} onChange={e => update('slug', e.target.value)} /></div><div><label className="label">Plano</label><select className="input" value={form.plan} onChange={e => update('plan', e.target.value)}><option value="starter">Starter</option><option value="pro">Pro</option><option value="enterprise">Enterprise</option></select></div><div><label className="label">Logo URL</label><input className="input" value={form.logoUrl} onChange={e => update('logoUrl', e.target.value)} placeholder="https://..." /></div><div><label className="label">leadLockTtlSeconds</label><input className="input" type="number" value={form.leadLockTtlSeconds} onChange={e => update('leadLockTtlSeconds', e.target.value)} /></div><div><label className="label">assignmentAlgorithm</label><select className="input" value={form.assignmentAlgorithm} onChange={e => update('assignmentAlgorithm', e.target.value)}><option value="round_robin">Round-robin</option><option value="least_busy">Least busy</option><option value="manual">Manual</option></select></div></div><button className="btn btn-primary btn-lg" style={{ marginTop: 18 }} disabled={running}><Icon name={running ? 'loader-2' : 'rocket'} className={running ? 'spin' : ''} size={14} /> Criar e provisionar</button></form>
+      <div className="card card-pad"><h3 className="card-title">Provisionamento</h3><div className="card-sub">Fluxo esperado do backend M1</div><div className="provision">{steps.map((s, i) => <div className={`step ${done > i ? 'done' : running && done === i ? 'running' : ''}`} key={s}><div className="step-dot"><Icon name={done > i ? 'check' : running && done === i ? 'loader-2' : 'circle'} className={running && done === i ? 'spin' : ''} size={14} /></div><div><strong>{s}</strong><div className="row-meta">{i === 1 ? `tenant_${form.slug.replaceAll('-', '_')}` : 'mocked control-plane operation'}</div></div><span className="row-meta">{done > i ? 'done' : running && done === i ? 'running' : 'pending'}</span></div>)}</div></div></div>
+  </div>;
+}
+
+function TenantDetail({ tenants, route, setRoute }) {
+  const t = tenants.find(x => x.id === route.id) || tenants[0];
+  const history = ['tenant criado', 'schema provisionado', 'migrations aplicadas', 'logo atualizada', 'status alterado'];
+  return <div className="page fade-in-up"><PageHead title="Detalhe do Tenant" desc="Dados imutáveis, configurações permitidas, métricas e histórico operacional."><button className="btn btn-secondary" onClick={() => setRoute({ name: 'tenants' })}><Icon name="arrow-left" size={13} /> Lista</button><button className="btn btn-primary" onClick={() => setRoute({ name: 'edit', id: t.id })}><Icon name="pencil" size={13} /> Editar</button></PageHead>
+    <div className="card card-pad"><div className="detail-hero"><div className="detail-identity"><TenantLogo tenant={t} size={56} /><div><h2 style={{ margin: 0, fontFamily: 'var(--font-display)' }}>{t.name}</h2><div className="row-meta">{t.slug} · {t.schemaName}</div></div></div><div className="admin-actions"><PlanPill plan={t.plan} /><StatusPill status={t.status} /></div></div><div className="kv-grid">{[['Tenant ID', t.id], ['Schema name', t.schemaName], ['Criado em', new Date(t.createdAt).toLocaleString('pt-BR')], ['Lead lock TTL', `${t.settings.leadLockTtlSeconds}s`], ['Assignment', labels[t.settings.assignmentAlgorithm]], ['Logo URL', t.logoUrl || 'não configurada']].map(([k,v]) => <div className="kv" key={k}><div className="k">{k}</div><div className="v">{v}</div></div>)}</div></div>
+    <div className="grid-2"><div className="card card-pad"><h3 className="card-title">Métricas do tenant</h3><div className="metric-grid" style={{ marginTop: 16 }}>{[['Usuários', t.usersCount], ['Contatos', t.contactsCount], ['Pipelines', t.pipelinesCount], ['Deals abertos', t.openDealsCount], ['Deals ganhos', t.wonDealsCount], ['Pipeline', fmtBRL(t.pipelineValue)]].map(([k,v]) => <div className="mini-metric" key={k}><div className="k">{k}</div><div className="v">{v}</div></div>)}</div></div><div className="card card-pad"><h3 className="card-title">Histórico operacional</h3><div className="row-list">{history.map((h, i) => <div className="list-row" style={{ gridTemplateColumns: '30px 1fr' }} key={h}><div className="step-dot"><Icon name="check" size={13} /></div><div><div className="row-name">{h}</div><div className="row-meta">{new Date(Date.now() - i * 86400000).toLocaleString('pt-BR')}</div></div></div>)}</div></div></div>
+  </div>;
+}
+
+function EditTenant({ tenants, setTenants, route, setRoute }) {
+  const tenant = tenants.find(t => t.id === route.id) || tenants[0];
+  const [form, setForm] = useState({ logoUrl: tenant.logoUrl, plan: tenant.plan, status: tenant.status, leadLockTtlSeconds: tenant.settings.leadLockTtlSeconds, assignmentAlgorithm: tenant.settings.assignmentAlgorithm });
+  const save = (e) => { e.preventDefault(); setTenants(ts => ts.map(t => t.id === tenant.id ? { ...t, logoUrl: form.logoUrl, plan: form.plan, status: form.status, settings: { leadLockTtlSeconds: Number(form.leadLockTtlSeconds), assignmentAlgorithm: form.assignmentAlgorithm } } : t)); setRoute({ name: 'detail', id: tenant.id }); };
+  return <div className="page fade-in-up"><PageHead title="Editar Tenant" desc="Altere apenas plano, status, logo e settings permitidos. Identificadores ficam bloqueados."><button className="btn btn-secondary" onClick={() => setRoute({ name: 'detail', id: tenant.id })}>Cancelar</button></PageHead><form className="card card-pad" onSubmit={save}><div className="form-grid"><div><label className="label">Tenant ID bloqueado</label><input className="input" value={tenant.id} disabled /></div><div><label className="label">Schema bloqueado</label><input className="input" value={tenant.schemaName} disabled /></div><div><label className="label">Criado em bloqueado</label><input className="input" value={new Date(tenant.createdAt).toLocaleString('pt-BR')} disabled /></div><div><label className="label">Logo URL</label><input className="input" value={form.logoUrl} onChange={e => setForm({ ...form, logoUrl: e.target.value })} /></div><div><label className="label">Plano</label><select className="input" value={form.plan} onChange={e => setForm({ ...form, plan: e.target.value })}><option value="starter">Starter</option><option value="pro">Pro</option><option value="enterprise">Enterprise</option></select></div><div><label className="label">Status</label><select className="input" value={form.status} onChange={e => setForm({ ...form, status: e.target.value })}><option value="active">Ativo</option><option value="trial">Trial</option><option value="suspended">Suspenso</option></select></div><div><label className="label">leadLockTtlSeconds</label><input className="input" type="number" value={form.leadLockTtlSeconds} onChange={e => setForm({ ...form, leadLockTtlSeconds: e.target.value })} /></div><div><label className="label">assignmentAlgorithm</label><select className="input" value={form.assignmentAlgorithm} onChange={e => setForm({ ...form, assignmentAlgorithm: e.target.value })}><option value="round_robin">Round-robin</option><option value="least_busy">Least busy</option><option value="manual">Manual</option></select></div></div><button className="btn btn-primary btn-lg" style={{ marginTop: 18 }}><Icon name="save" size={14} /> Salvar alterações</button></form></div>;
+}
+
+function Health() {
+  return <div className="page fade-in-up"><PageHead title="Health / Infraestrutura" desc="Status técnico da plataforma: dependências, latência, última verificação e mensagens operacionais." /><div className="service-grid">{healthServices.map(s => <div className="card service-card" key={s.id}><div className="service-head"><div style={{ display: 'flex', gap: 10, alignItems: 'center' }}><div className="step-dot"><Icon name={s.icon} size={15} /></div><h3 className="card-title">{s.name}</h3></div><span className={`status-pill svc-${s.status}`}>{labels[s.status]}</span></div><div className="latency">{s.latency}<span style={{ fontSize: 12, color: 'var(--muted-foreground)' }}>ms</span></div><div className="row-meta">Última verificação: {s.checkedAt}</div><p className="card-sub" style={{ lineHeight: 1.45 }}>{s.message}</p></div>)}</div></div>;
+}
+
+function Logs({ events }) {
+  return <div className="page fade-in-up"><PageHead title="Logs / Eventos Operacionais" desc="Auditoria simples para criação de tenants, provisionamento, migrations, health checks e alterações administrativas." /><div className="card table-card"><div className="log-row header"><div>Data/hora</div><div>Tipo</div><div>Severidade</div><div>Tenant</div><div>Mensagem</div></div>{events.map((e, i) => <div className="log-row" key={i}><div className="row-meta">{e.at}</div><div><code>{e.type}</code></div><div><SeverityPill severity={e.severity} /></div><div>{e.tenant}</div><div>{e.message}</div></div>)}</div></div>;
+}
+
+function App() {
+  const [authed, setAuthed] = useState(false);
+  const [route, setRoute] = useState({ name: 'dashboard' });
+  const [tenants, setTenants] = useState(seedTenants);
+  const [events, setEvents] = useState(baseEvents);
+  if (!authed) return <Login onLogin={() => setAuthed(true)} />;
+  const screen = route.name === 'dashboard' ? <Dashboard tenants={tenants} events={events} setRoute={setRoute} /> :
+    route.name === 'tenants' ? <Tenants tenants={tenants} setTenants={setTenants} setRoute={setRoute} /> :
+    route.name === 'new' ? <CreateTenant setTenants={setTenants} setEvents={setEvents} setRoute={setRoute} /> :
+    route.name === 'detail' ? <TenantDetail tenants={tenants} route={route} setRoute={setRoute} /> :
+    route.name === 'edit' ? <EditTenant tenants={tenants} setTenants={setTenants} route={route} setRoute={setRoute} /> :
+    route.name === 'health' ? <Health /> : <Logs events={events} />;
+  return <Layout route={route} setRoute={setRoute}>{screen}</Layout>;
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

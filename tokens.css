@@ -1,0 +1,224 @@
+/* ═══════════════════════════════════════════════════════════
+   SALESFORGE CRM — Design System v2
+   Refined Glass · Premium SaaS · Luminous Depth
+   Extraído de: github.com/alexsandercdm/tech-vendas-prototipo
+   ═══════════════════════════════════════════════════════════ */
+
+/* ── Light Theme ─────────────────────────────────────────── */
+:root {
+  /* Core */
+  --background: oklch(0.975 0.002 80);
+  --foreground: oklch(0.13 0.012 55);
+  --card: oklch(1 0 0 / 0.85);
+  --card-foreground: oklch(0.13 0.012 55);
+  --popover: oklch(0.995 0.002 80 / 0.95);
+  --popover-foreground: oklch(0.13 0.012 55);
+
+  /* Brand */
+  --primary: oklch(0.55 0.18 22);
+  --primary-foreground: oklch(0.99 0.003 80);
+
+  --secondary: oklch(0.955 0.005 80);
+  --secondary-foreground: oklch(0.30 0.02 55);
+  --muted: oklch(0.955 0.004 80);
+  --muted-foreground: oklch(0.44 0.012 55);
+  --accent: oklch(0.96 0.005 80);
+  --accent-foreground: oklch(0.30 0.02 55);
+  --destructive: oklch(0.53 0.21 28);
+  --border: oklch(0.915 0.003 80);
+  --input: oklch(0.915 0.003 80);
+  --ring: oklch(0.55 0.18 22);
+
+  /* Charts */
+  --chart-1: oklch(0.55 0.18 22);     /* warm red — primary */
+  --chart-2: oklch(0.58 0.11 162);    /* sage green */
+  --chart-3: oklch(0.64 0.13 82);     /* gold */
+  --chart-4: oklch(0.55 0.13 245);    /* blue */
+  --chart-5: oklch(0.52 0.13 325);    /* magenta */
+
+  /* Radius scale */
+  --radius: 0.625rem;
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Surface — glass depth system */
+  --surface-0: oklch(0.975 0.002 80);
+  --surface-1: oklch(1 0 0 / 0.7);
+  --surface-2: oklch(1 0 0 / 0.85);
+  --surface-3: oklch(1 0 0 / 0.95);
+  --glass-border: oklch(0 0 0 / 0.06);
+  --glass-highlight: oklch(1 0 0 / 0.5);
+
+  /* Sidebar — dark always */
+  --sidebar: oklch(0.13 0.014 260);
+  --sidebar-foreground: oklch(0.88 0.004 80);
+  --sidebar-primary: oklch(0.64 0.18 22);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.19 0.014 260);
+  --sidebar-accent-foreground: oklch(0.92 0.004 80);
+  --sidebar-border: oklch(0.21 0.012 260);
+  --sidebar-ring: oklch(0.64 0.18 22);
+  --sidebar-muted: oklch(0.44 0.008 260);
+
+  /* Shadows — refined warmth */
+  --shadow-card: 0 1px 3px oklch(0 0 0 / 0.04), 0 1px 2px oklch(0 0 0 / 0.02);
+  --shadow-card-hover: 0 8px 24px oklch(0 0 0 / 0.06), 0 2px 6px oklch(0 0 0 / 0.03);
+  --shadow-elevated: 0 12px 40px oklch(0 0 0 / 0.08), 0 4px 12px oklch(0 0 0 / 0.03);
+  --shadow-dropdown: 0 16px 48px oklch(0 0 0 / 0.12), 0 4px 12px oklch(0 0 0 / 0.04);
+  --shadow-glow-primary: 0 0 20px oklch(0.55 0.18 22 / 0.12), 0 0 6px oklch(0.55 0.18 22 / 0.08);
+  --shadow-glow-success: 0 0 16px oklch(0.6 0.15 155 / 0.15);
+
+  /* Type */
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Manrope', 'DM Sans', system-ui, sans-serif;
+  --font-heading: var(--font-display);
+}
+
+/* ── Dark Theme ──────────────────────────────────────────── */
+.dark {
+  --background: oklch(0.11 0.008 55);
+  --foreground: oklch(0.93 0.004 80);
+  --card: oklch(0.16 0.01 55 / 0.7);
+  --card-foreground: oklch(0.93 0.004 80);
+  --popover: oklch(0.17 0.01 55 / 0.92);
+  --popover-foreground: oklch(0.93 0.004 80);
+  --primary: oklch(0.64 0.18 22);
+  --primary-foreground: oklch(0.12 0.012 55);
+  --secondary: oklch(0.19 0.01 55);
+  --secondary-foreground: oklch(0.86 0.006 80);
+  --muted: oklch(0.19 0.008 55);
+  --muted-foreground: oklch(0.55 0.01 55);
+  --accent: oklch(0.19 0.01 55);
+  --accent-foreground: oklch(0.86 0.006 80);
+  --destructive: oklch(0.60 0.19 28);
+  --border: oklch(0.22 0.008 55);
+  --input: oklch(0.22 0.008 55);
+  --ring: oklch(0.64 0.18 22);
+
+  --chart-1: oklch(0.64 0.18 22);
+  --chart-2: oklch(0.62 0.11 162);
+  --chart-3: oklch(0.68 0.13 82);
+  --chart-4: oklch(0.60 0.13 245);
+  --chart-5: oklch(0.58 0.13 325);
+
+  --surface-0: oklch(0.11 0.008 55);
+  --surface-1: oklch(0.14 0.009 55 / 0.6);
+  --surface-2: oklch(0.17 0.01 55 / 0.7);
+  --surface-3: oklch(0.20 0.01 55 / 0.85);
+  --glass-border: oklch(1 0 0 / 0.06);
+  --glass-highlight: oklch(1 0 0 / 0.03);
+
+  --sidebar: oklch(0.09 0.01 55);
+  --sidebar-foreground: oklch(0.86 0.004 80);
+  --sidebar-primary: oklch(0.64 0.18 22);
+  --sidebar-primary-foreground: oklch(0.12 0.012 55);
+  --sidebar-accent: oklch(0.16 0.01 55);
+  --sidebar-accent-foreground: oklch(0.86 0.004 80);
+  --sidebar-border: oklch(0.20 0.008 55);
+  --sidebar-ring: oklch(0.64 0.18 22);
+  --sidebar-muted: oklch(0.40 0.008 55);
+
+  --shadow-card: 0 1px 3px oklch(0 0 0 / 0.25), 0 1px 2px oklch(0 0 0 / 0.15);
+  --shadow-card-hover: 0 8px 24px oklch(0 0 0 / 0.3), 0 2px 6px oklch(0 0 0 / 0.2);
+  --shadow-elevated: 0 12px 40px oklch(0 0 0 / 0.35), 0 4px 12px oklch(0 0 0 / 0.2);
+  --shadow-dropdown: 0 16px 48px oklch(0 0 0 / 0.45), 0 4px 12px oklch(0 0 0 / 0.25);
+  --shadow-glow-primary: 0 0 24px oklch(0.64 0.18 22 / 0.15), 0 0 8px oklch(0.64 0.18 22 / 0.1);
+  --shadow-glow-success: 0 0 20px oklch(0.6 0.15 155 / 0.12);
+}
+
+/* ── Base ────────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+html {
+  font-family: var(--font-sans);
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   UTILITIES
+   ═══════════════════════════════════════════════════════════ */
+
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, oklch(0.55 0.18 22), oklch(0.58 0.15 40));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-cool {
+  background: linear-gradient(135deg, oklch(0.55 0.13 245), oklch(0.58 0.11 200));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.glass {
+  background: var(--surface-1);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+  background: var(--surface-2);
+  backdrop-filter: blur(24px) saturate(1.8);
+  -webkit-backdrop-filter: blur(24px) saturate(1.8);
+  border: 1px solid var(--glass-border);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════════════════ */
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in-scale {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 0.8; }
+}
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+@keyframes pulse-online {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.6 0.15 155 / 0.4); }
+  50%      { box-shadow: 0 0 0 4px oklch(0.6 0.15 155 / 0); }
+}
+
+.animate-page-in { animation: fade-in-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.animate-card-in { animation: fade-in-scale 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.stagger-1 { animation-delay: 0.04s; }
+.stagger-2 { animation-delay: 0.08s; }
+.stagger-3 { animation-delay: 0.12s; }
+.stagger-4 { animation-delay: 0.16s; }
+.stagger-5 { animation-delay: 0.20s; }
+.stagger-6 { animation-delay: 0.24s; }

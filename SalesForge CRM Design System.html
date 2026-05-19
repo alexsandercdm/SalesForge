@@ -1,0 +1,1593 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SalesForge CRM — Design System</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="tokens.css">
+
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+  /* ═══════════════════════════════════════════════════════════
+     SHOWCASE LAYOUT
+     ═══════════════════════════════════════════════════════════ */
+
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 50% at 80% -20%, oklch(0.55 0.18 22 / 0.08), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 0% 60%, oklch(0.58 0.11 162 / 0.05), transparent 60%),
+      var(--background);
+    background-attachment: fixed;
+  }
+  .dark body {
+    background:
+      radial-gradient(ellipse 80% 50% at 80% -20%, oklch(0.64 0.18 22 / 0.10), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 0% 60%, oklch(0.62 0.11 162 / 0.06), transparent 60%),
+      var(--background);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  /* ── Sidebar (TOC) ─────────────────────────────────────── */
+  .toc {
+    position: sticky;
+    top: 0;
+    align-self: start;
+    height: 100vh;
+    background: var(--sidebar);
+    color: var(--sidebar-foreground);
+    padding: 32px 24px;
+    border-right: 1px solid var(--sidebar-border);
+    overflow-y: auto;
+  }
+
+  .toc-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 36px;
+  }
+  .toc-brand .mark {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, oklch(0.64 0.18 22), oklch(0.55 0.16 35));
+    display: grid;
+    place-items: center;
+    color: white;
+    box-shadow: 0 4px 14px oklch(0.55 0.18 22 / 0.4), inset 0 1px 0 oklch(1 0 0 / 0.2);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: -0.04em;
+  }
+  .toc-brand .name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.02em;
+    color: oklch(0.95 0.004 80);
+  }
+  .toc-brand .sub {
+    font-size: 11px;
+    color: var(--sidebar-muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .toc-section {
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sidebar-muted);
+    margin: 24px 0 8px;
+    padding: 0 12px;
+  }
+  .toc a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    color: var(--sidebar-foreground);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .toc a:hover {
+    background: var(--sidebar-accent);
+    color: var(--sidebar-accent-foreground);
+  }
+  .toc a i {
+    width: 16px;
+    height: 16px;
+    color: var(--sidebar-muted);
+  }
+  .toc a:hover i {
+    color: oklch(0.64 0.18 22);
+  }
+
+  .toc-bottom {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--sidebar-border);
+  }
+  .repo-link {
+    display: flex;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: oklch(1 0 0 / 0.04);
+    border: 1px solid oklch(1 0 0 / 0.06);
+    text-decoration: none;
+    color: var(--sidebar-foreground);
+    font-size: 12px;
+    transition: background 0.2s ease;
+  }
+  .repo-link:hover { background: oklch(1 0 0 / 0.07); }
+  .repo-link i { width: 14px; height: 14px; flex-shrink: 0; margin-top: 2px; color: var(--sidebar-muted); }
+  .repo-link .label { font-weight: 600; color: oklch(0.92 0.004 80); margin-bottom: 2px; }
+  .repo-link .path { color: var(--sidebar-muted); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; word-break: break-all; }
+
+  /* ── Main ──────────────────────────────────────────────── */
+  main { padding: 56px 64px 96px; max-width: 1280px; }
+
+  /* Header */
+  .hero {
+    margin-bottom: 64px;
+    animation: fade-in-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: oklch(0.55 0.18 22 / 0.08);
+    border: 1px solid oklch(0.55 0.18 22 / 0.18);
+    color: oklch(0.45 0.18 22);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .dark .eyebrow {
+    background: oklch(0.64 0.18 22 / 0.14);
+    color: oklch(0.78 0.16 25);
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: oklch(0.55 0.18 22);
+    box-shadow: 0 0 8px oklch(0.55 0.18 22 / 0.6);
+  }
+
+  h1.title {
+    font-family: var(--font-display);
+    font-size: 72px;
+    line-height: 0.95;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    margin: 0 0 20px;
+  }
+  h1.title .accent {
+    background: linear-gradient(135deg, oklch(0.55 0.18 22), oklch(0.6 0.15 45));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .lede {
+    font-size: 19px;
+    line-height: 1.55;
+    color: var(--muted-foreground);
+    max-width: 680px;
+    margin: 0 0 32px;
+  }
+  .meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .meta-item .k {
+    font-size: 10px;
+    font-weight: 650;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+    margin-bottom: 4px;
+  }
+  .meta-item .v {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--foreground);
+    letter-spacing: -0.015em;
+  }
+  .meta-item .v.mono { font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+
+  /* Section */
+  section.block {
+    margin-bottom: 96px;
+    scroll-margin-top: 24px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-head .num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: oklch(0.55 0.18 22);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .dark .section-head .num { color: oklch(0.7 0.18 25); }
+  h2.section-title {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin: 4px 0 0;
+  }
+  .section-head .desc {
+    color: var(--muted-foreground);
+    font-size: 14px;
+    text-align: right;
+    max-width: 320px;
+    line-height: 1.5;
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     COLOR TOKENS
+     ═══════════════════════════════════════════════════════════ */
+
+  .color-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  .swatch {
+    background: var(--card);
+    backdrop-filter: blur(16px) saturate(1.6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .swatch:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-2px);
+  }
+  .swatch .chip {
+    height: 96px;
+    position: relative;
+    overflow: hidden;
+  }
+  .swatch .chip::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, oklch(1 0 0 / 0.12), transparent 50%);
+    pointer-events: none;
+  }
+  .swatch .meta-c {
+    padding: 14px 16px 16px;
+  }
+  .swatch .role {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13.5px;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .swatch .var {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-bottom: 6px;
+  }
+  .swatch .val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+    word-break: break-all;
+    line-height: 1.4;
+  }
+
+  /* Chart palette row */
+  .chart-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .chart-chip {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--glass-border);
+    background: var(--card);
+    box-shadow: var(--shadow-card);
+  }
+  .chart-chip .bar {
+    height: 64px;
+  }
+  .chart-chip .lbl {
+    padding: 10px 12px;
+    font-size: 11px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--muted-foreground);
+  }
+  .chart-chip .lbl strong {
+    display: block;
+    color: var(--foreground);
+    font-family: var(--font-display);
+    font-size: 12px;
+    margin-bottom: 2px;
+    letter-spacing: -0.01em;
+  }
+
+  /* Surface stack */
+  .surface-demo {
+    margin-top: 24px;
+    padding: 32px;
+    background: linear-gradient(135deg, oklch(0.55 0.18 22 / 0.06), oklch(0.58 0.11 162 / 0.04));
+    border-radius: var(--radius-2xl);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .surface-demo .layer {
+    height: 120px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--glass-border);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .surface-demo .layer .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted-foreground);
+  }
+  .surface-demo .layer .t {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .surf-0 { background: var(--surface-0); }
+  .surf-1 { background: var(--surface-1); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  .surf-2 { background: var(--surface-2); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+  .surf-3 { background: var(--surface-3); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+
+  /* ═══════════════════════════════════════════════════════════
+     TYPOGRAPHY
+     ═══════════════════════════════════════════════════════════ */
+
+  .type-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .type-card {
+    background: var(--card);
+    backdrop-filter: blur(16px) saturate(1.6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+  }
+  .type-card .label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .type-card .label .name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.015em;
+  }
+  .type-card .label .meta-t {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .type-card .specimen {
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 16px;
+  }
+  .type-card .pangram {
+    font-size: 15px;
+    color: var(--muted-foreground);
+    line-height: 1.5;
+  }
+
+  .scale-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin-top: 32px;
+    background: var(--card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 8px;
+  }
+  .scale-row {
+    display: grid;
+    grid-template-columns: 80px 100px 1fr;
+    align-items: center;
+    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    transition: background 0.15s ease;
+  }
+  .scale-row:hover { background: var(--surface-1); }
+  .scale-row .name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .scale-row .meta-s {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+  }
+  .scale-row .demo-text {
+    color: var(--foreground);
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     SPACING / RADIUS / SHADOW
+     ═══════════════════════════════════════════════════════════ */
+
+  .triplet {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .panel {
+    background: var(--card);
+    backdrop-filter: blur(16px) saturate(1.6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-card);
+  }
+  .panel h3 {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin: 0 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel h3 i { width: 16px; height: 16px; color: oklch(0.55 0.18 22); }
+  .dark .panel h3 i { color: oklch(0.7 0.18 25); }
+
+  .radius-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted-foreground);
+  }
+  .radius-box {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, oklch(0.55 0.18 22), oklch(0.6 0.15 45));
+    flex-shrink: 0;
+  }
+  .radius-row .name { color: var(--foreground); font-weight: 600; min-width: 80px; }
+  .radius-row .v { margin-left: auto; }
+
+  .spacing-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+  }
+  .spacing-row .name { font-weight: 600; min-width: 28px; color: var(--foreground); }
+  .spacing-bar {
+    height: 14px;
+    background: linear-gradient(90deg, oklch(0.55 0.18 22 / 0.7), oklch(0.55 0.18 22 / 0.3));
+    border-radius: 3px;
+  }
+  .spacing-row .px { margin-left: auto; color: var(--muted-foreground); }
+
+  .shadow-list { display: flex; flex-direction: column; gap: 16px; }
+  .shadow-row { display: flex; align-items: center; gap: 16px; }
+  .shadow-box {
+    width: 56px;
+    height: 56px;
+    background: var(--card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    flex-shrink: 0;
+  }
+  .shadow-row .name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    margin-bottom: 2px;
+  }
+  .shadow-row .v {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted-foreground);
+  }
+
+  /* ═══════════════════════════════════════════════════════════
+     COMPONENTS
+     ═══════════════════════════════════════════════════════════ */
+
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .demo-card {
+    background: var(--card);
+    backdrop-filter: blur(16px) saturate(1.6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 32px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+  }
+  .demo-card .label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted-foreground);
+    margin-bottom: 20px;
+  }
+  .demo-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .demo-row:last-child { margin-bottom: 0; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 18px;
+    height: 40px;
+    border-radius: var(--radius-lg);
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 550;
+    letter-spacing: -0.008em;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .btn i { width: 14px; height: 14px; }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--primary-foreground);
+    box-shadow: 0 1px 3px oklch(0 0 0 / 0.15), inset 0 1px 0 oklch(1 0 0 / 0.1);
+  }
+  .btn-primary:hover {
+    box-shadow: 0 4px 12px oklch(0.55 0.18 22 / 0.25), 0 1px 3px oklch(0 0 0 / 0.12), inset 0 1px 0 oklch(1 0 0 / 0.1);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-outline {
+    background: var(--surface-1);
+    backdrop-filter: blur(8px);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-card);
+  }
+  .btn-outline:hover { background: var(--surface-2); border-color: oklch(0 0 0 / 0.1); box-shadow: var(--shadow-card-hover); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--foreground);
+  }
+  .btn-ghost:hover { background: var(--surface-1); }
+  .btn-destructive {
+    background: var(--destructive);
+    color: white;
+    box-shadow: 0 1px 3px oklch(0 0 0 / 0.15);
+  }
+  .btn-sm { height: 32px; padding: 0 12px; font-size: 12.5px; }
+
+  /* Inputs */
+  .field { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--foreground);
+    letter-spacing: -0.005em;
+  }
+  .input {
+    height: 40px;
+    border-radius: var(--radius-lg);
+    padding: 0 14px;
+    font-size: 13.5px;
+    font-family: var(--font-sans);
+    background: var(--surface-1);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+    transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    width: 100%;
+  }
+  .input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px oklch(0.55 0.18 22 / 0.1), var(--shadow-glow-primary);
+    background: var(--surface-2);
+  }
+  .input::placeholder { color: var(--muted-foreground); }
+
+  /* Badges */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-md);
+    font-size: 11px;
+    font-weight: 550;
+    letter-spacing: 0.005em;
+    backdrop-filter: blur(4px);
+  }
+  .badge-default { background: var(--primary); color: var(--primary-foreground); }
+  .badge-secondary { background: var(--secondary); color: var(--secondary-foreground); }
+  .badge-outline { background: transparent; color: var(--foreground); border: 1px solid var(--border); }
+  .badge-success { background: oklch(0.6 0.15 155 / 0.15); color: oklch(0.4 0.15 155); border: 1px solid oklch(0.6 0.15 155 / 0.25); }
+  .dark .badge-success { color: oklch(0.7 0.15 155); }
+  .badge-warn { background: oklch(0.7 0.15 75 / 0.15); color: oklch(0.45 0.15 75); border: 1px solid oklch(0.7 0.15 75 / 0.25); }
+  .dark .badge-warn { color: oklch(0.78 0.13 75); }
+  .badge-destructive { background: oklch(0.55 0.21 28 / 0.12); color: var(--destructive); border: 1px solid oklch(0.55 0.21 28 / 0.2); }
+  .badge .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: currentColor;
+    box-shadow: 0 0 6px currentColor;
+  }
+
+  /* Stat cards */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .stat-card {
+    background: var(--card);
+    backdrop-filter: blur(16px) saturate(1.6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 22px;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+    transition: box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .stat-card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-2px); }
+  .stat-card .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+  .stat-card .lbl {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted-foreground);
+    font-weight: 600;
+  }
+  .stat-card .ico {
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: grid; place-items: center;
+    background: oklch(0.55 0.18 22 / 0.1);
+    color: oklch(0.5 0.18 22);
+  }
+  .dark .stat-card .ico { background: oklch(0.64 0.18 22 / 0.18); color: oklch(0.78 0.16 25); }
+  .stat-card .ico i { width: 16px; height: 16px; }
+  .stat-card .num {
+    font-family: var(--font-display);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    margin-bottom: 4px;
+  }
+  .stat-card .delta {
+    font-size: 11px;
+    color: oklch(0.5 0.15 155);
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .stat-card .delta i { width: 10px; height: 10px; }
+
+  /* Chart preview */
+  .chart-preview {
+    background: var(--card);
+    backdrop-filter: blur(16px) saturate(1.6);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 28px;
+    box-shadow: var(--shadow-card);
+  }
+  .chart-preview .head {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 24px;
+  }
+  .chart-preview h4 {
+    font-family: var(--font-display);
+    font-size: 16px; font-weight: 700; margin: 0;
+    letter-spacing: -0.02em;
+  }
+  .chart-bars {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 8px;
+    height: 160px;
+    align-items: end;
+  }
+  .chart-bars .col {
+    border-radius: 4px 4px 0 0;
+    background: linear-gradient(180deg, oklch(0.55 0.18 22), oklch(0.55 0.18 22 / 0.2));
+    transition: opacity 0.2s ease;
+  }
+  .chart-bars .col:hover { opacity: 0.8; }
+
+  /* Kanban demo */
+  .kanban {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+  }
+  .kanban-col {
+    background: var(--surface-1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 16px;
+  }
+  .kanban-col .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding: 0 4px;
+  }
+  .kanban-col .title {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: 12px;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .kanban-col .count {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    background: var(--surface-2);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .lead-card {
+    background: var(--surface-3);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    padding: 14px;
+    margin-bottom: 8px;
+    cursor: grab;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+  .lead-card:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-1px); }
+  .lead-card .name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .lead-card .company {
+    font-size: 11.5px;
+    color: var(--muted-foreground);
+    margin-bottom: 10px;
+  }
+  .lead-card .foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+  }
+  .lead-card .value {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 13px;
+    color: oklch(0.5 0.18 22);
+  }
+  .dark .lead-card .value { color: oklch(0.74 0.16 25); }
+
+  .avatar {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, oklch(0.6 0.13 245), oklch(0.55 0.13 200));
+    color: white;
+    display: grid;
+    place-items: center;
+    font-size: 9px;
+    font-weight: 700;
+    font-family: var(--font-display);
+  }
+
+  /* Chat bubble */
+  .chat-stack { display: flex; flex-direction: column; gap: 10px; max-width: 380px; }
+  .chat-bubble-in {
+    background: var(--surface-2);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl) var(--radius-xl) var(--radius-xl) var(--radius-sm);
+    padding: 12px 16px;
+    font-size: 13.5px;
+    align-self: flex-start;
+    color: var(--foreground);
+  }
+  .chat-bubble-out {
+    background: linear-gradient(135deg, oklch(0.55 0.18 22) 0%, oklch(0.52 0.16 28) 100%);
+    color: white;
+    border-radius: var(--radius-xl) var(--radius-xl) var(--radius-sm) var(--radius-xl);
+    padding: 12px 16px;
+    font-size: 13.5px;
+    align-self: flex-end;
+    box-shadow: 0 4px 12px oklch(0.55 0.18 22 / 0.2);
+  }
+
+  /* Theme toggle */
+  .theme-toggle {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--surface-2);
+    backdrop-filter: blur(16px) saturate(1.6);
+    border: 1px solid var(--glass-border);
+    display: grid;
+    place-items: center;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    z-index: 100;
+    transition: all 0.2s ease;
+    color: var(--foreground);
+  }
+  .theme-toggle:hover { box-shadow: var(--shadow-card-hover); transform: translateY(-1px); }
+  .theme-toggle i { width: 18px; height: 18px; }
+
+  /* AI shimmer */
+  .ai-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: linear-gradient(
+      90deg,
+      oklch(0.55 0.18 22 / 0.08) 0%,
+      oklch(0.55 0.18 22 / 0.16) 25%,
+      oklch(0.58 0.15 40 / 0.08) 50%,
+      oklch(0.55 0.18 22 / 0.16) 75%,
+      oklch(0.55 0.18 22 / 0.08) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .ai-pill .ai-text {
+    background: linear-gradient(90deg, oklch(0.5 0.18 22) 0%, oklch(0.55 0.15 40) 50%, oklch(0.5 0.18 22) 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 3s linear infinite;
+  }
+  .ai-pill i {
+    width: 12px; height: 12px;
+    color: oklch(0.55 0.18 22);
+  }
+  .dark .ai-pill i { color: oklch(0.7 0.18 25); }
+
+  /* Online dot */
+  .online-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: oklch(0.6 0.15 155);
+    animation: pulse-online 2s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  /* Footer */
+  footer {
+    margin-top: 96px;
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    color: var(--muted-foreground);
+    font-size: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  footer a {
+    color: var(--foreground);
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+  }
+  footer a:hover { border-color: var(--primary); }
+
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .layout { grid-template-columns: 1fr; }
+    .toc { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--sidebar-border); }
+    main { padding: 40px 32px 64px; }
+    h1.title { font-size: 48px; }
+    .demo-grid, .type-grid { grid-template-columns: 1fr; }
+    .triplet { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .surface-demo { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+  <i data-lucide="moon"></i>
+</button>
+
+<div class="layout">
+
+  <!-- ═══════════════ TOC SIDEBAR ═══════════════ -->
+  <aside class="toc">
+    <div class="toc-brand">
+      <div class="mark">SF</div>
+      <div>
+        <div class="name">SalesForge CRM</div>
+        <div class="sub">Design System</div>
+      </div>
+    </div>
+
+    <div class="toc-section">Foundations</div>
+    <a href="#colors"><i data-lucide="palette"></i>Cores</a>
+    <a href="#typography"><i data-lucide="type"></i>Tipografia</a>
+    <a href="#spacing"><i data-lucide="ruler"></i>Spacing & Radii</a>
+    <a href="#shadows"><i data-lucide="layers"></i>Shadows & Glass</a>
+
+    <div class="toc-section">Components</div>
+    <a href="#buttons"><i data-lucide="square"></i>Buttons</a>
+    <a href="#inputs"><i data-lucide="text-cursor-input"></i>Inputs</a>
+    <a href="#badges"><i data-lucide="tag"></i>Badges</a>
+    <a href="#stats"><i data-lucide="trending-up"></i>Stat Cards</a>
+    <a href="#chart"><i data-lucide="bar-chart-3"></i>Charts</a>
+
+    <div class="toc-section">Patterns</div>
+    <a href="#kanban"><i data-lucide="kanban"></i>Pipeline Kanban</a>
+    <a href="#chat"><i data-lucide="message-square"></i>Chat / AI</a>
+
+    <div class="toc-bottom">
+      <a class="repo-link" href="https://github.com/alexsandercdm/tech-vendas-prototipo" target="_blank">
+        <i data-lucide="github"></i>
+        <div>
+          <div class="label">Repositório</div>
+          <div class="path">alexsandercdm/<br/>tech-vendas-prototipo</div>
+        </div>
+      </a>
+    </div>
+  </aside>
+
+  <!-- ═══════════════ MAIN CONTENT ═══════════════ -->
+  <main>
+
+    <!-- Hero -->
+    <header class="hero">
+      <div class="eyebrow"><span class="dot"></span>Design System v2 · Extraído do GitHub</div>
+      <h1 class="title">SalesForge <span class="accent">CRM</span></h1>
+      <p class="lede">
+        Refined Glass · Premium SaaS · Luminous Depth — um sistema de glassmorphism quente
+        com profundidade luminosa, calibrado em <strong>OKLCH</strong> para um CRM de vendas
+        que precisa parecer ferramenta sofisticada e não planilha colorida.
+      </p>
+
+      <div class="meta">
+        <div class="meta-item"><div class="k">Versão</div><div class="v mono">v2.0</div></div>
+        <div class="meta-item"><div class="k">Stack</div><div class="v">React 19 · Tailwind v4 · shadcn/ui</div></div>
+        <div class="meta-item"><div class="k">Estilo shadcn</div><div class="v mono">radix-nova</div></div>
+        <div class="meta-item"><div class="k">Color Space</div><div class="v mono">OKLCH</div></div>
+        <div class="meta-item"><div class="k">Ícones</div><div class="v">Lucide</div></div>
+      </div>
+    </header>
+
+    <!-- ═══════════════ COLORS ═══════════════ -->
+    <section class="block" id="colors">
+      <div class="section-head">
+        <div>
+          <div class="num">01 / Foundations</div>
+          <h2 class="section-title">Cores</h2>
+        </div>
+        <div class="desc">Tokens semânticos definidos em OKLCH para previsibilidade perceptual entre temas claro e escuro.</div>
+      </div>
+
+      <div class="color-grid">
+        <div class="swatch">
+          <div class="chip" style="background: var(--primary);"></div>
+          <div class="meta-c">
+            <div class="role">Primary</div>
+            <div class="var">--primary</div>
+            <div class="val">oklch(0.55 0.18 22)<br/>warm crimson</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background: var(--background); border-bottom: 1px solid var(--border);"></div>
+          <div class="meta-c">
+            <div class="role">Background</div>
+            <div class="var">--background</div>
+            <div class="val">oklch(0.975 0.002 80)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background: var(--foreground);"></div>
+          <div class="meta-c">
+            <div class="role">Foreground</div>
+            <div class="var">--foreground</div>
+            <div class="val">oklch(0.13 0.012 55)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background: var(--muted-foreground);"></div>
+          <div class="meta-c">
+            <div class="role">Muted Foreground</div>
+            <div class="var">--muted-foreground</div>
+            <div class="val">oklch(0.44 0.012 55)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background: var(--destructive);"></div>
+          <div class="meta-c">
+            <div class="role">Destructive</div>
+            <div class="var">--destructive</div>
+            <div class="val">oklch(0.53 0.21 28)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background: var(--sidebar);"></div>
+          <div class="meta-c">
+            <div class="role">Sidebar</div>
+            <div class="var">--sidebar</div>
+            <div class="val">oklch(0.13 0.014 260)<br/><em>dark always</em></div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background: var(--border); border: 1px solid oklch(0 0 0 / 0.06);"></div>
+          <div class="meta-c">
+            <div class="role">Border</div>
+            <div class="var">--border</div>
+            <div class="val">oklch(0.915 0.003 80)</div>
+          </div>
+        </div>
+        <div class="swatch">
+          <div class="chip" style="background: var(--secondary);"></div>
+          <div class="meta-c">
+            <div class="role">Secondary</div>
+            <div class="var">--secondary</div>
+            <div class="val">oklch(0.955 0.005 80)</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; letter-spacing: -0.01em; margin: 40px 0 0; text-transform: uppercase; color: var(--muted-foreground); letter-spacing: 0.08em;">Chart Palette</h3>
+      <div class="chart-row">
+        <div class="chart-chip">
+          <div class="bar" style="background: var(--chart-1);"></div>
+          <div class="lbl"><strong>Chart 1</strong>oklch(.55 .18 22)</div>
+        </div>
+        <div class="chart-chip">
+          <div class="bar" style="background: var(--chart-2);"></div>
+          <div class="lbl"><strong>Chart 2</strong>oklch(.58 .11 162)</div>
+        </div>
+        <div class="chart-chip">
+          <div class="bar" style="background: var(--chart-3);"></div>
+          <div class="lbl"><strong>Chart 3</strong>oklch(.64 .13 82)</div>
+        </div>
+        <div class="chart-chip">
+          <div class="bar" style="background: var(--chart-4);"></div>
+          <div class="lbl"><strong>Chart 4</strong>oklch(.55 .13 245)</div>
+        </div>
+        <div class="chart-chip">
+          <div class="bar" style="background: var(--chart-5);"></div>
+          <div class="lbl"><strong>Chart 5</strong>oklch(.52 .13 325)</div>
+        </div>
+      </div>
+
+      <h3 style="font-family: var(--font-display); font-size: 14px; font-weight: 700; margin: 40px 0 0; text-transform: uppercase; color: var(--muted-foreground); letter-spacing: 0.08em;">Surface Stack — Glass Depth</h3>
+      <div class="surface-demo">
+        <div class="layer surf-0">
+          <div class="n">--surface-0</div>
+          <div class="t">Base</div>
+        </div>
+        <div class="layer surf-1">
+          <div class="n">--surface-1</div>
+          <div class="t">Subtle glass</div>
+        </div>
+        <div class="layer surf-2">
+          <div class="n">--surface-2</div>
+          <div class="t">Card surface</div>
+        </div>
+        <div class="layer surf-3">
+          <div class="n">--surface-3</div>
+          <div class="t">Elevated</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ TYPOGRAPHY ═══════════════ -->
+    <section class="block" id="typography">
+      <div class="section-head">
+        <div>
+          <div class="num">02 / Foundations</div>
+          <h2 class="section-title">Tipografia</h2>
+        </div>
+        <div class="desc"><strong>Manrope</strong> para títulos e números (display, peso 700+); <strong>DM Sans</strong> para UI e corpo. Letter-spacing comprimido em headings.</div>
+      </div>
+
+      <div class="type-grid">
+        <div class="type-card">
+          <div class="label">
+            <span class="name">Display · Manrope</span>
+            <span class="meta-t">--font-display · 700/800</span>
+          </div>
+          <div class="specimen font-display" style="font-weight: 800;">Aa</div>
+          <div class="specimen font-display" style="font-size: 28px; letter-spacing: -0.025em; margin-bottom: 8px;">Pipeline Velocity</div>
+          <div class="pangram">Headings, KPIs, números grandes — sempre com <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px;">letter-spacing: -0.025em</code> ou mais apertado.</div>
+        </div>
+
+        <div class="type-card">
+          <div class="label">
+            <span class="name">Sans · DM Sans</span>
+            <span class="meta-t">--font-sans · 400/500/600</span>
+          </div>
+          <div class="specimen" style="font-family: var(--font-sans); font-weight: 500;">Aa</div>
+          <div class="specimen" style="font-family: var(--font-sans); font-size: 20px; font-weight: 500; margin-bottom: 8px;">Body & UI text</div>
+          <div class="pangram">Texto de interface, labels, parágrafos. Letter-spacing global de <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px;">-0.011em</code>.</div>
+        </div>
+      </div>
+
+      <div class="scale-list">
+        <div class="scale-row"><span class="name">display</span><span class="meta-s">72/0.95/-0.045</span><span class="demo-text font-display" style="font-size: 36px; font-weight: 800;">SalesForge CRM</span></div>
+        <div class="scale-row"><span class="name">h1</span><span class="meta-s">48/1.05/-0.04</span><span class="demo-text font-display" style="font-size: 28px; font-weight: 700;">Dashboard de Vendas</span></div>
+        <div class="scale-row"><span class="name">h2</span><span class="meta-s">36/1.1/-0.025</span><span class="demo-text font-display" style="font-size: 22px; font-weight: 700;">Pipeline ativo</span></div>
+        <div class="scale-row"><span class="name">h3</span><span class="meta-s">24/1.2/-0.02</span><span class="demo-text font-display" style="font-size: 17px; font-weight: 650;">Leads em qualificação</span></div>
+        <div class="scale-row"><span class="name">body</span><span class="meta-s">14/1.5/-0.011</span><span class="demo-text" style="font-size: 14px;">A oportunidade está em estágio de proposta há 12 dias.</span></div>
+        <div class="scale-row"><span class="name">small</span><span class="meta-s">12/1.4/0</span><span class="demo-text" style="font-size: 12px; color: var(--muted-foreground);">Atualizado há 3 minutos</span></div>
+        <div class="scale-row"><span class="name">overline</span><span class="meta-s">10.5/1/0.1em</span><span class="demo-text" style="font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 650; color: var(--muted-foreground);">PIPELINE STAGE</span></div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ SPACING / RADIUS / SHADOWS ═══════════════ -->
+    <section class="block" id="spacing">
+      <div class="section-head">
+        <div>
+          <div class="num">03 / Foundations</div>
+          <h2 class="section-title">Spacing, Radii & Shadows</h2>
+        </div>
+        <div class="desc">Radii multiplicativo derivado de <code style="font-family: 'JetBrains Mono', monospace; font-size: 12px;">--radius: 0.625rem</code>. Sombras quentes em OKLCH, nunca preto puro.</div>
+      </div>
+
+      <div class="triplet">
+        <div class="panel">
+          <h3><i data-lucide="ruler"></i>Spacing scale</h3>
+          <div class="spacing-row"><span class="name">1</span><div class="spacing-bar" style="width: 4px;"></div><span class="px">4px</span></div>
+          <div class="spacing-row"><span class="name">2</span><div class="spacing-bar" style="width: 8px;"></div><span class="px">8px</span></div>
+          <div class="spacing-row"><span class="name">3</span><div class="spacing-bar" style="width: 12px;"></div><span class="px">12px</span></div>
+          <div class="spacing-row"><span class="name">4</span><div class="spacing-bar" style="width: 16px;"></div><span class="px">16px</span></div>
+          <div class="spacing-row"><span class="name">5</span><div class="spacing-bar" style="width: 20px;"></div><span class="px">20px</span></div>
+          <div class="spacing-row"><span class="name">6</span><div class="spacing-bar" style="width: 24px;"></div><span class="px">24px</span></div>
+          <div class="spacing-row"><span class="name">8</span><div class="spacing-bar" style="width: 32px;"></div><span class="px">32px</span></div>
+          <div class="spacing-row"><span class="name">12</span><div class="spacing-bar" style="width: 48px;"></div><span class="px">48px</span></div>
+          <div class="spacing-row"><span class="name">16</span><div class="spacing-bar" style="width: 64px;"></div><span class="px">64px</span></div>
+        </div>
+
+        <div class="panel" id="radii">
+          <h3><i data-lucide="square-rounded-corner"></i>Border radius</h3>
+          <div class="radius-row">
+            <div class="radius-box" style="border-radius: var(--radius-sm);"></div>
+            <span class="name">--radius-sm</span><span class="v">0.375rem</span>
+          </div>
+          <div class="radius-row">
+            <div class="radius-box" style="border-radius: var(--radius-md);"></div>
+            <span class="name">--radius-md</span><span class="v">0.5rem</span>
+          </div>
+          <div class="radius-row">
+            <div class="radius-box" style="border-radius: var(--radius-lg);"></div>
+            <span class="name">--radius-lg</span><span class="v">0.625rem</span>
+          </div>
+          <div class="radius-row">
+            <div class="radius-box" style="border-radius: var(--radius-xl);"></div>
+            <span class="name">--radius-xl</span><span class="v">0.875rem</span>
+          </div>
+          <div class="radius-row">
+            <div class="radius-box" style="border-radius: var(--radius-2xl);"></div>
+            <span class="name">--radius-2xl</span><span class="v">1.125rem</span>
+          </div>
+          <div class="radius-row">
+            <div class="radius-box" style="border-radius: var(--radius-3xl);"></div>
+            <span class="name">--radius-3xl</span><span class="v">1.375rem</span>
+          </div>
+        </div>
+
+        <div class="panel" id="shadows">
+          <h3><i data-lucide="layers"></i>Shadows</h3>
+          <div class="shadow-list">
+            <div class="shadow-row">
+              <div class="shadow-box" style="box-shadow: var(--shadow-card);"></div>
+              <div><div class="name">Card</div><div class="v">--shadow-card</div></div>
+            </div>
+            <div class="shadow-row">
+              <div class="shadow-box" style="box-shadow: var(--shadow-card-hover);"></div>
+              <div><div class="name">Card hover</div><div class="v">--shadow-card-hover</div></div>
+            </div>
+            <div class="shadow-row">
+              <div class="shadow-box" style="box-shadow: var(--shadow-elevated);"></div>
+              <div><div class="name">Elevated</div><div class="v">--shadow-elevated</div></div>
+            </div>
+            <div class="shadow-row">
+              <div class="shadow-box" style="box-shadow: var(--shadow-dropdown);"></div>
+              <div><div class="name">Dropdown</div><div class="v">--shadow-dropdown</div></div>
+            </div>
+            <div class="shadow-row">
+              <div class="shadow-box" style="box-shadow: var(--shadow-glow-primary); background: var(--primary);"></div>
+              <div><div class="name">Glow primary</div><div class="v">--shadow-glow-primary</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ COMPONENTS ═══════════════ -->
+    <section class="block" id="buttons">
+      <div class="section-head">
+        <div>
+          <div class="num">04 / Components</div>
+          <h2 class="section-title">Buttons & Inputs</h2>
+        </div>
+        <div class="desc">Variantes do botão sobem com sombra quente no hover. Inputs ganham anel + glow no focus.</div>
+      </div>
+
+      <div class="demo-grid">
+        <div class="demo-card">
+          <div class="label">Buttons · variants</div>
+          <div class="demo-row">
+            <button class="btn btn-primary"><i data-lucide="plus"></i>Novo lead</button>
+            <button class="btn btn-outline"><i data-lucide="filter"></i>Filtrar</button>
+            <button class="btn btn-ghost"><i data-lucide="refresh-cw"></i>Atualizar</button>
+            <button class="btn btn-destructive"><i data-lucide="trash-2"></i>Excluir</button>
+          </div>
+          <div class="demo-row">
+            <button class="btn btn-primary btn-sm"><i data-lucide="zap"></i>Pequeno</button>
+            <button class="btn btn-outline btn-sm">Secundário</button>
+            <button class="btn btn-ghost btn-sm">Ghost</button>
+          </div>
+        </div>
+
+        <div class="demo-card" id="inputs">
+          <div class="label">Inputs · form fields</div>
+          <div class="demo-row" style="gap: 16px;">
+            <div class="field">
+              <label>Nome do contato</label>
+              <input class="input" placeholder="Maria Silva" />
+            </div>
+            <div class="field">
+              <label>Empresa</label>
+              <input class="input" placeholder="Acme Tecnologia" value="Decida Health" />
+            </div>
+          </div>
+          <div class="demo-row" style="gap: 16px;">
+            <div class="field">
+              <label>Valor previsto</label>
+              <input class="input" placeholder="R$ 0,00" value="R$ 84.500" />
+            </div>
+            <div class="field">
+              <label>Email</label>
+              <input class="input" type="email" placeholder="contato@empresa.com" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="badges">
+      <div class="section-head">
+        <div>
+          <div class="num">05 / Components</div>
+          <h2 class="section-title">Badges & Status</h2>
+        </div>
+        <div class="desc">Badges semânticos com glassmorphism leve. Status indicators usam pulso luminoso para "ativo/online".</div>
+      </div>
+
+      <div class="demo-card">
+        <div class="label">Variants</div>
+        <div class="demo-row">
+          <span class="badge badge-default">Default</span>
+          <span class="badge badge-secondary">Secondary</span>
+          <span class="badge badge-outline">Outline</span>
+          <span class="badge badge-success"><span class="dot"></span>Convertido</span>
+          <span class="badge badge-warn"><span class="dot"></span>Em negociação</span>
+          <span class="badge badge-destructive"><span class="dot"></span>Perdido</span>
+          <span class="ai-pill"><i data-lucide="sparkles"></i><span class="ai-text">AI Lead Score</span></span>
+        </div>
+        <div class="demo-row" style="margin-top: 24px; align-items: center; gap: 24px;">
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px;"><span class="online-dot"></span>3 vendedores online</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted-foreground);"><i data-lucide="circle" style="width: 10px; height: 10px; color: oklch(0.7 0.04 80); fill: currentColor;"></i>Idle</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ STAT CARDS ═══════════════ -->
+    <section class="block" id="stats">
+      <div class="section-head">
+        <div>
+          <div class="num">06 / Patterns</div>
+          <h2 class="section-title">Stat Cards · KPIs</h2>
+        </div>
+        <div class="desc">Padrão para os 4 KPIs do topo do dashboard. Manrope nos números, ícone discreto, delta colorido.</div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="head">
+            <div class="lbl">Receita do mês</div>
+            <div class="ico"><i data-lucide="dollar-sign"></i></div>
+          </div>
+          <div class="num">R$ 487k</div>
+          <div class="delta"><i data-lucide="trending-up"></i>+18.4% vs mês anterior</div>
+        </div>
+        <div class="stat-card">
+          <div class="head">
+            <div class="lbl">Pipeline ativo</div>
+            <div class="ico"><i data-lucide="git-branch"></i></div>
+          </div>
+          <div class="num">142</div>
+          <div class="delta"><i data-lucide="trending-up"></i>+12 leads</div>
+        </div>
+        <div class="stat-card">
+          <div class="head">
+            <div class="lbl">Taxa de conversão</div>
+            <div class="ico"><i data-lucide="target"></i></div>
+          </div>
+          <div class="num">23.8%</div>
+          <div class="delta" style="color: oklch(0.55 0.18 22);"><i data-lucide="trending-down"></i>-2.1pp</div>
+        </div>
+        <div class="stat-card">
+          <div class="head">
+            <div class="lbl">Ticket médio</div>
+            <div class="ico"><i data-lucide="receipt"></i></div>
+          </div>
+          <div class="num">R$ 8.420</div>
+          <div class="delta"><i data-lucide="trending-up"></i>+R$ 320</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CHART ═══════════════ -->
+    <section class="block" id="chart">
+      <div class="section-head">
+        <div>
+          <div class="num">07 / Patterns</div>
+          <h2 class="section-title">Charts</h2>
+        </div>
+        <div class="desc">Recharts com paleta de 5 chart-tokens. Barras com gradient vertical primary → transparent.</div>
+      </div>
+
+      <div class="chart-preview">
+        <div class="head">
+          <div>
+            <h4>Receita por mês</h4>
+            <div style="font-size: 12px; color: var(--muted-foreground); margin-top: 4px;">Últimos 12 meses · R$ em milhares</div>
+          </div>
+          <div class="demo-row" style="margin: 0;">
+            <span class="badge badge-outline">Receita</span>
+            <span class="badge badge-success">Meta</span>
+          </div>
+        </div>
+        <div class="chart-bars">
+          <div class="col" style="height: 38%;"></div>
+          <div class="col" style="height: 52%;"></div>
+          <div class="col" style="height: 44%;"></div>
+          <div class="col" style="height: 68%;"></div>
+          <div class="col" style="height: 60%;"></div>
+          <div class="col" style="height: 78%;"></div>
+          <div class="col" style="height: 65%;"></div>
+          <div class="col" style="height: 84%;"></div>
+          <div class="col" style="height: 72%;"></div>
+          <div class="col" style="height: 90%;"></div>
+          <div class="col" style="height: 82%;"></div>
+          <div class="col" style="height: 96%; background: linear-gradient(180deg, oklch(0.55 0.18 22), oklch(0.6 0.15 45 / 0.4));"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ KANBAN ═══════════════ -->
+    <section class="block" id="kanban">
+      <div class="section-head">
+        <div>
+          <div class="num">08 / Patterns</div>
+          <h2 class="section-title">Pipeline Kanban</h2>
+        </div>
+        <div class="desc">Colunas glass com drag handles via @dnd-kit. Cards mostram nome, empresa, valor e responsável.</div>
+      </div>
+
+      <div class="kanban">
+        <div class="kanban-col">
+          <div class="head">
+            <div class="title">Qualificação</div>
+            <div class="count">12</div>
+          </div>
+          <div class="lead-card">
+            <div class="name">Mariana Costa</div>
+            <div class="company">Logística Brasília Ltda</div>
+            <div class="foot">
+              <div class="value">R$ 12.4k</div>
+              <div class="avatar">RA</div>
+            </div>
+          </div>
+          <div class="lead-card">
+            <div class="name">Pedro Henrique</div>
+            <div class="company">Construtora Sul</div>
+            <div class="foot">
+              <div class="value">R$ 38.0k</div>
+              <div class="avatar" style="background: linear-gradient(135deg, oklch(0.6 0.15 35), oklch(0.55 0.16 28));">JP</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kanban-col">
+          <div class="head">
+            <div class="title">Proposta</div>
+            <div class="count">8</div>
+          </div>
+          <div class="lead-card">
+            <div class="name">Equipe Decida</div>
+            <div class="company">Healthtech · São Paulo</div>
+            <div class="foot">
+              <div class="value">R$ 84.5k</div>
+              <div class="avatar" style="background: linear-gradient(135deg, oklch(0.62 0.11 162), oklch(0.55 0.13 200));">CV</div>
+            </div>
+          </div>
+          <div class="lead-card">
+            <div class="name">Studio Argonauta</div>
+            <div class="company">Agência criativa</div>
+            <div class="foot">
+              <div class="value">R$ 22.0k</div>
+              <div class="avatar">RA</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="kanban-col">
+          <div class="head">
+            <div class="title">Fechamento</div>
+            <div class="count">3</div>
+          </div>
+          <div class="lead-card">
+            <div class="name">Nova Logística</div>
+            <div class="company">Distribuidora regional</div>
+            <div class="foot">
+              <div class="value">R$ 156k</div>
+              <div class="avatar" style="background: linear-gradient(135deg, oklch(0.64 0.13 82), oklch(0.6 0.15 45));">JP</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════ CHAT ═══════════════ -->
+    <section class="block" id="chat">
+      <div class="section-head">
+        <div>
+          <div class="num">09 / Patterns</div>
+          <h2 class="section-title">Chat & AI</h2>
+        </div>
+        <div class="desc">Bubbles assimétricos — entrada com glass, saída com gradient quente. AI labels usam shimmer suave.</div>
+      </div>
+
+      <div class="demo-card">
+        <div class="label">Conversa · Inbox</div>
+        <div class="chat-stack">
+          <div class="chat-bubble-in">Oi! Vi o material da proposta. Conseguem fechar até sexta?</div>
+          <div class="chat-bubble-in">Precisamos do contrato assinado para liberar o onboarding.</div>
+          <div class="chat-bubble-out">Claro! Já estou redigindo. Te mando ainda hoje. 🙏</div>
+          <div style="display: flex; gap: 8px; align-items: center; margin: 12px 0 4px;">
+            <span class="ai-pill"><i data-lucide="sparkles"></i><span class="ai-text">Sugestão da IA</span></span>
+            <span style="font-size: 11px; color: var(--muted-foreground);">Próxima ação recomendada</span>
+          </div>
+          <div class="chat-bubble-in" style="border: 1px dashed oklch(0.55 0.18 22 / 0.35); background: oklch(0.55 0.18 22 / 0.04);">
+            "Bom dia! Anexei o contrato. Algum ponto que você queira revisar antes de assinar?"
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>SalesForge CRM Design System · v2.0 · Extraído em 01 mai 2026</div>
+      <div><a href="https://github.com/alexsandercdm/tech-vendas-prototipo" target="_blank">Repositório no GitHub →</a></div>
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // Theme toggle
+  const themeToggle = document.getElementById('themeToggle');
+  const root = document.documentElement;
+  const stored = localStorage.getItem('sf-theme');
+  if (stored === 'dark') root.classList.add('dark');
+  function refreshIcon() {
+    themeToggle.innerHTML = root.classList.contains('dark')
+      ? '<i data-lucide="sun"></i>'
+      : '<i data-lucide="moon"></i>';
+    if (window.lucide) lucide.createIcons();
+  }
+  themeToggle.addEventListener('click', () => {
+    root.classList.toggle('dark');
+    localStorage.setItem('sf-theme', root.classList.contains('dark') ? 'dark' : 'light');
+    refreshIcon();
+  });
+
+  // Initialize icons
+  if (window.lucide) lucide.createIcons();
+  refreshIcon();
+</script>
+</body>
+</html>
